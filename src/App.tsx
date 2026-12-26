@@ -1,0 +1,559 @@
+import { useCallback, useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, MoveUpRight, Sparkles } from 'lucide-react';
+import {
+  generateChallengeVariant,
+  type ChallengeId,
+  type VectorId,
+} from './data/challenges';
+import { NEWTON_LAWS, type LawId, type LawLesson } from './data/laws';
+import { SKIN_LIST, SKINS, type SkinId } from './data/skins';
+import {
+  createInitialState,
+  createInitialTelemetry,
+  stepSimulation,
+  type PhysicsParams,
+  type TelemetryPoint,
+} from './physics/engine';
+import { buildProblemIR } from './physics/ir';
+import {
+  diagnoseChallengeSubmission,
+  type DiagnosisResult,
+  type SocraticAction,
+} from './physics/misconceptions';
+import { useSimulationLoop } from './hooks/useSimulationLoop';
+import { LearnPanel } from './components/LearnPanel';
+import { LiveExplainerStrip } from './components/LiveExplainerStrip';
+import { SimulationCanvas } from './components/SimulationCanvas';
+import { ControlPanel } from './components/ControlPanel';
+import { EquationBar } from './components/EquationBar';
+import { TelemetryCharts } from './components/TelemetryCharts';
+import { ChallengePanel } from './components/ChallengePanel';
+import { IrInspectorDrawer } from './components/IrInspectorDrawer';
+import { LiveAiModal } from './components/LiveAiModal';
+
+type AppMode = 'learn' | 'sandbox' | 'challenges';
+
+function simulateReferenceTrace(params: PhysicsParams, durationSec = 4.0): TelemetryPoint[] {
+  const pts: TelemetryPoint[] = [];
+  let s = createInitialState(params);
+  pts.push(createInitialTelemetry(s));
+  const step = 1 / 30;
+  while (s.time < durationSec - 1e-6) {
+    s = stepSimulation(s, params, step);
+    pts.push(createInitialTelemetry(s));
+  }
+  return pts;
+}
+
+export default function App() {
+  const [mode, setMode] = useState<AppMode>('learn');
+  const [activeLawId, setActiveLawId] = useState<LawId>('second');
+  const [skinId, setSkinId] = useState<SkinId>('warehouse_crate');
+  const [params, setParams] = useState<PhysicsParams>(() => ({
+    appliedForce: SKINS.warehouse_crate.defaultAppliedForce,
+    mass: SKINS.warehouse_crate.defaultMass,
+    muStatic: SKINS.warehouse_crate.defaultMuStatic,
+    muKinetic: SKINS.warehouse_crate.defaultMuKinetic,
+    gravity: SKINS.warehouse_crate.gravity,
+  }));
+
+  const [showVectors, setShowVectors] = useState(true);
+  const [fbdIsolation, setFbdIsolation] = useState(false);
+  const [showThirdLaw, setShowThirdLaw] = useState(false);
+  const [liveAiOpen, setLiveAiOpen] = useState(false);
+  const [showMathDetails, setShowMathDetails] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
+  );
+
+  // Challenge POE state
+  const [challengeId, setChallengeId] = useState<ChallengeId>('will_it_budge');
+  const [challengeSeeds, setChallengeSeeds] = useState<Record<ChallengeId, number>>({
+    will_it_budge: 101,
+    double_the_mass: 101,
+    earth_vs_moon: 101,
+  });
+  const [completedChallenges, setCompletedChallenges] = useState<ChallengeId[]>([]);
+  const [stage, setStage] = useState<'predict' | 'observe' | 'explain'>('predict');
+  const [motionChoice, setMotionChoice] = useState<'static' | 'kinetic' | null>(null);
+  const [numericInput, setNumericInput] = useState('');
+  const [diagnosis, setDiagnosis] = useState<DiagnosisResult | null>(null);
+  const [revealedRungs, setRevealedRungs] = useState(0);
+  const [predictedAccelLine, setPredictedAccelLine] = useState<number | null>(null);
+
+  const skin = SKINS[skinId];
+  const activeChallenge = useMemo(
+    () => (mode === 'challenges' ? generateChallengeVariant(challengeId, challengeSeeds[challengeId]) : null),
+    [mode, challengeId, challengeSeeds],
+  );
+
+  const sim = useSimulationLoop(params);
+
+  const highlightVectors: VectorId[] =
+    mode === 'challenges' && stage !== 'predict' && diagnosis && revealedRungs >= 1
+      ? diagnosis.highlightVectors
+      : [];
+
+  const handlePatchParams = useCallback((patch: Partial<PhysicsParams>) => {
+    setParams((prev) => {
+      const next = { ...prev, ...patch };
+      if (next.muKinetic > next.muStatic) next.muKinetic = next.muStatic;
+      return next;
+    });
+  }, []);
+
+  const handleSwitchSkin = useCallback(
+    (nextSkinId: SkinId) => {
+      const nextSkin = SKINS[nextSkinId];
+      const nextParams: PhysicsParams = {
+        ...params,
+        gravity: nextSkin.gravity,
+        ...(mode !== 'challenges'
+          ? {
+              muStatic: nextSkin.defaultMuStatic,
+              muKinetic: nextSkin.defaultMuKinetic,
+              appliedForce: nextSkin.defaultAppliedForce,
+            }
+          : {}),
+      };
+      setSkinId(nextSkinId);
+      setParams(nextParams);
+      sim.reset(nextParams);
+    },
+    [mode, params, sim],
+  );
+
+  const handleRunLawDemo = useCallback(
+    (lesson: LawLesson) => {
+      setActiveLawId(lesson.id);
+      setSkinId(lesson.demo.skinId);
+      setParams(lesson.demo.params);
+      setShowVectors(true);
+      setFbdIsolation(lesson.demo.fbdIsolation);
+      setShowThirdLaw(lesson.demo.showThirdLaw);
+      setPredictedAccelLine(null);
+
+      if (lesson.demo.ghostParams && lesson.demo.ghostLabel) {
+        sim.setGhostFromTrace(
+          simulateReferenceTrace(lesson.demo.ghostParams, 4.0),
+          lesson.demo.ghostLabel,
+        );
+      } else {
+        sim.clearGhostTrace();
+      }
+
+      sim.reset(lesson.demo.params, lesson.demo.initialVelocity ?? 0);
+      window.setTimeout(() => sim.play(), 60);
+    },
+    [sim],
+  );
+
+  const handleSelectLaw = useCallback(
+    (id: LawId) => {
+      setActiveLawId(id);
+      const lesson = NEWTON_LAWS.find((l) => l.id === id);
+      if (!lesson) return;
+      setSkinId(lesson.demo.skinId);
+      setParams(lesson.demo.params);
+      setShowVectors(true);
+      setFbdIsolation(lesson.demo.fbdIsolation);
+      setShowThirdLaw(lesson.demo.showThirdLaw);
+      if (lesson.demo.ghostParams && lesson.demo.ghostLabel) {
+        sim.setGhostFromTrace(
+          simulateReferenceTrace(lesson.demo.ghostParams, 4.0),
+          lesson.demo.ghostLabel,
+        );
+      } else {
+        sim.clearGhostTrace();
+      }
+      sim.reset(lesson.demo.params, lesson.demo.initialVelocity ?? 0);
+    },
+    [sim],
+  );
+
+  const loadChallenge = useCallback(
+    (id: ChallengeId, seed: number) => {
+      const variant = generateChallengeVariant(id, seed);
+      setChallengeId(id);
+      setSkinId(variant.skinId);
+      setParams(variant.params);
+      setShowVectors(true);
+      setStage('predict');
+      setMotionChoice(null);
+      setNumericInput('');
+      setDiagnosis(null);
+      setRevealedRungs(0);
+      setPredictedAccelLine(null);
+      sim.reset(variant.params);
+
+      if (id === 'double_the_mass' && variant.baselineMass) {
+        const baselineParams: PhysicsParams = { ...variant.params, mass: variant.baselineMass };
+        sim.setGhostFromTrace(
+          simulateReferenceTrace(baselineParams, 4.0),
+          `Baseline m₁ = ${variant.baselineMass} kg (a₁ = ${variant.baselineAcceleration?.toFixed(2)} m/s²)`,
+        );
+      } else {
+        sim.clearGhostTrace();
+      }
+    },
+    [sim],
+  );
+
+  const handleModeChange = (nextMode: AppMode) => {
+    setMode(nextMode);
+    if (nextMode === 'challenges') {
+      loadChallenge(challengeId, challengeSeeds[challengeId]);
+    } else if (nextMode === 'learn') {
+      handleSelectLaw(activeLawId);
+    } else {
+      setDiagnosis(null);
+      setRevealedRungs(0);
+      setPredictedAccelLine(null);
+      sim.clearGhostTrace();
+      const s = SKINS[skinId];
+      const fresh: PhysicsParams = {
+        appliedForce: s.defaultAppliedForce,
+        mass: s.defaultMass,
+        muStatic: s.defaultMuStatic,
+        muKinetic: s.defaultMuKinetic,
+        gravity: s.gravity,
+      };
+      setParams(fresh);
+      sim.reset(fresh);
+    }
+  };
+
+  const handleNewVariant = () => {
+    const nextSeed = challengeSeeds[challengeId] + 37;
+    setChallengeSeeds((prev) => ({ ...prev, [challengeId]: nextSeed }));
+    loadChallenge(challengeId, nextSeed);
+  };
+
+  const handleSubmitPrediction = () => {
+    if (!activeChallenge) return;
+    const numericVal = Number(numericInput);
+    if (!Number.isFinite(numericVal)) return;
+
+    const result = diagnoseChallengeSubmission(
+      activeChallenge,
+      numericVal,
+      motionChoice ?? undefined,
+    );
+    setDiagnosis(result);
+    setStage('observe');
+    setRevealedRungs(result.isCorrect ? 1 : 2);
+    if (result.isCorrect && !completedChallenges.includes(activeChallenge.id)) {
+      setCompletedChallenges((prev) => [...prev, activeChallenge.id]);
+    }
+
+    if (activeChallenge.id === 'double_the_mass' || activeChallenge.id === 'will_it_budge') {
+      setPredictedAccelLine(numericVal);
+    } else {
+      setPredictedAccelLine(null);
+    }
+
+    setShowVectors(true);
+    setShowMathDetails(true);
+    sim.reset(activeChallenge.params);
+    window.setTimeout(() => sim.play(), 80);
+  };
+
+  const handleSocraticAction = (action: SocraticAction) => {
+    if (action.type === 'toggle_fbd') {
+      setShowVectors(true);
+      setFbdIsolation((v) => !v);
+    } else if (action.type === 'switch_skin' && action.skinId) {
+      const nextSkin = SKINS[action.skinId];
+      setSkinId(action.skinId);
+      const nextParams: PhysicsParams = {
+        ...params,
+        gravity: nextSkin.gravity,
+        muStatic: nextSkin.defaultMuStatic,
+        muKinetic: nextSkin.defaultMuKinetic,
+      };
+      sim.saveGhostTrace(`${skin.shortName} run`);
+      setParams(nextParams);
+      sim.reset(nextParams);
+      window.setTimeout(() => sim.play(), 60);
+    } else if (action.type === 'set_force' && action.force !== undefined) {
+      const nextParams: PhysicsParams = { ...params, appliedForce: action.force };
+      sim.saveGhostTrace(`Before (${params.appliedForce.toFixed(0)} N)`);
+      setParams(nextParams);
+      sim.reset(nextParams);
+      window.setTimeout(() => sim.play(), 60);
+    }
+  };
+
+  const ir = useMemo(
+    () => buildProblemIR(params, skin, sim.state, activeChallenge, challengeSeeds[challengeId]),
+    [params, skin, sim.state, activeChallenge, challengeSeeds, challengeId],
+  );
+
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      {/* Clean Editorial Header */}
+      <header className="border-b border-line bg-surface/95 backdrop-blur-sm sticky top-0 z-30">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="font-serif text-[22px] sm:text-[26px] font-medium tracking-tight text-ink leading-none">
+              Newton’s Lab
+            </h1>
+            <span className="hidden md:inline text-xs text-ink-subtle">
+              Interactive motion studio
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <nav
+              aria-label="Workspace mode"
+              className="inline-flex rounded-lg border border-line bg-[#F3F1EC] p-0.5"
+            >
+              {(
+                [
+                  { id: 'learn' as const, label: 'Learn' },
+                  { id: 'sandbox' as const, label: 'Sandbox' },
+                ]
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleModeChange(tab.id)}
+                  className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors ${
+                    mode === tab.id
+                      ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => handleModeChange('challenges')}
+                className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
+                  mode === 'challenges'
+                    ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                <span>Quiz</span>
+                <span className="rounded-full bg-[#EEF2FF] text-vec-net px-1.5 py-0 font-mono text-[10.5px] tabular-nums">
+                  {completedChallenges.length}/3
+                </span>
+              </button>
+            </nav>
+
+            <div
+              role="group"
+              aria-label="Choose world scenario"
+              className="inline-flex rounded-lg border border-line bg-[#F3F1EC] p-0.5"
+            >
+              {SKIN_LIST.map((s) => {
+                const active = skinId === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => handleSwitchSkin(s.id)}
+                    aria-pressed={active}
+                    className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                      active ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {s.shortName}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLiveAiOpen(true)}
+              aria-label="Open optional Live AI Tutor"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-[#FAF9F6]"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-vec-applied" aria-hidden="true" />
+              <span className="hidden lg:inline">AI tutor</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 py-3.5 space-y-3.5">
+        {mode === 'learn' && (
+          <LearnPanel
+            activeLawId={activeLawId}
+            onSelectLaw={handleSelectLaw}
+            onRunDemo={handleRunLawDemo}
+            onGoToChallenges={() => handleModeChange('challenges')}
+          />
+        )}
+
+        {mode === 'challenges' && activeChallenge && (
+          <ChallengePanel
+            activeChallenge={activeChallenge}
+            completedIds={completedChallenges}
+            stage={stage}
+            motionChoice={motionChoice}
+            numericInput={numericInput}
+            diagnosis={diagnosis}
+            revealedRungs={revealedRungs}
+            onSelectChallenge={(id) => loadChallenge(id, challengeSeeds[id])}
+            onNewVariant={handleNewVariant}
+            onChangeMotionChoice={setMotionChoice}
+            onChangeNumericInput={setNumericInput}
+            onSubmitPrediction={handleSubmitPrediction}
+            onAdvanceStage={setStage}
+            onRevealNextRung={() => setRevealedRungs((r) => Math.min(3, r + 1))}
+            onExecuteSocraticAction={handleSocraticAction}
+          />
+        )}
+
+        {/* Primary Stage + Simplified Controls */}
+        <div className="grid grid-cols-1 xl:grid-cols-[1fr_316px] gap-4 items-stretch">
+          <div className="flex flex-col gap-2.5 min-w-0">
+            <SimulationCanvas
+              skin={skin}
+              params={params}
+              state={sim.state}
+              showVectors={showVectors}
+              fbdIsolation={fbdIsolation}
+              showThirdLaw={showThirdLaw}
+              highlightVectors={highlightVectors}
+              isRunning={sim.isRunning}
+              lockedForPrediction={mode === 'challenges' && stage === 'predict'}
+              onDragForce={(f) => handlePatchParams({ appliedForce: f })}
+            />
+
+            {/* Crisp Scene View Toolbar right beneath the canvas */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowVectors((v) => !v)}
+                  aria-pressed={showVectors}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    showVectors
+                      ? 'bg-white text-ink border-line-strong shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
+                      : 'bg-[#F3F1EC] text-ink-muted border-line hover:text-ink'
+                  }`}
+                >
+                  {showVectors ? (
+                    <MoveUpRight className="w-3.5 h-3.5 text-vec-applied" aria-hidden="true" />
+                  ) : (
+                    <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                  Force arrows
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowVectors(true);
+                    setFbdIsolation((v) => !v);
+                  }}
+                  aria-pressed={fbdIsolation}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    fbdIsolation
+                      ? 'bg-ink text-white border-ink'
+                      : 'bg-white text-ink-muted border-line hover:text-ink'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  Pure FBD view
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowVectors(true);
+                    setShowThirdLaw((v) => !v);
+                  }}
+                  aria-pressed={showThirdLaw}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    showThirdLaw
+                      ? 'bg-slate-800 text-white border-slate-800'
+                      : 'bg-white text-ink-muted border-line hover:text-ink'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  3rd Law pairs
+                </button>
+              </div>
+              <span className="text-[11px] text-ink-subtle hidden sm:inline">
+                Arrows sit outside the {skin.objectName} for clear viewing
+              </span>
+            </div>
+
+            <LiveExplainerStrip params={params} state={sim.state} skin={skin} />
+          </div>
+
+          <ControlPanel
+            skin={skin}
+            params={params}
+            state={sim.state}
+            isRunning={sim.isRunning}
+            lockedForPrediction={mode === 'challenges' && stage === 'predict'}
+            hasGhost={sim.ghostTrace !== null}
+            onChangeParams={handlePatchParams}
+            onTogglePlay={sim.togglePlay}
+            onStep={() => sim.stepForward(0.1)}
+            onReset={() => sim.reset()}
+            onSaveGhost={() =>
+              sim.saveGhostTrace(`${skin.shortName} · m=${params.mass} kg, F=${params.appliedForce} N`)
+            }
+            onClearGhost={sim.clearGhostTrace}
+          />
+        </div>
+
+        {/* Collapsible Math Equations & Motion Graphs */}
+        <section className="space-y-3">
+          <button
+            type="button"
+            onClick={() => setShowMathDetails((v) => !v)}
+            aria-expanded={showMathDetails}
+            className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 flex items-center justify-between text-left hover:bg-[#FAF9F6] transition-colors"
+          >
+            <span className="text-sm font-medium text-ink">
+              Equations &amp; live motion graphs <span className="text-xs font-normal text-ink-subtle ml-1">(for deeper inspection)</span>
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted shrink-0">
+              {showMathDetails ? 'Hide' : 'Show'}
+              {showMathDetails ? (
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              )}
+            </span>
+          </button>
+
+          {showMathDetails && (
+            <div className="space-y-3">
+              <EquationBar params={params} state={sim.state} />
+              <TelemetryCharts
+                history={sim.history}
+                ghostTrace={sim.ghostTrace}
+                ghostLabel={sim.ghostLabel}
+                breakawayTime={sim.state.breakawayTime}
+                predictedAccel={predictedAccelLine}
+                predictedAccelLabel={
+                  predictedAccelLine !== null ? `Predicted: ${predictedAccelLine.toFixed(2)} m/s²` : undefined
+                }
+              />
+            </div>
+          )}
+        </section>
+
+        <IrInspectorDrawer ir={ir} />
+      </main>
+
+      <footer className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 text-xs text-ink-subtle flex flex-wrap items-center justify-between gap-2">
+        <span>
+          Interactive proof of concept for <strong className="text-ink-muted">AxiomEngine</strong> — turning static engineering Math &amp; Physics problems into visual, guided labs.
+        </span>
+        <span className="font-mono text-[11px]">
+          Touch &amp; keyboard friendly · Zero backend required
+        </span>
+      </footer>
+
+      <LiveAiModal open={liveAiOpen} onClose={() => setLiveAiOpen(false)} ir={ir} />
+    </div>
+  );
+}
