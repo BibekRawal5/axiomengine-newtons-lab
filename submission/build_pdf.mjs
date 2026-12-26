@@ -49,7 +49,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AxiomEngine — Transforming 1,000 Static STEM Questions into Interactive Mastery</title>
+  <title>AxiomEngine - Transforming 1,000 Static STEM Questions into Interactive Mastery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -338,7 +338,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
         Turning 1,000 Static STEM Questions into Verified Interactive Mastery
       </h1>
       <p style="font-size:10pt; line-height:1.46; color:#CBD5E1; max-width:162mm; margin:0;">
-        An automated AI-to-deterministic compilation pipeline—paired with <strong style="color:#FFFFFF;">Newton’s Lab</strong>, a live interactive prototype proving how plain-English guidance, bespoke vector diagrams, and misconception-aware coaching replace passive PDFs.
+        An automated AI-to-deterministic compilation pipeline; paired with <strong style="color:#FFFFFF;">Newton’s Lab</strong>, a live interactive prototype proving how plain-English guidance, bespoke vector diagrams, and misconception-aware coaching replace passive PDFs.
       </p>
     </div>
   </div>
@@ -349,7 +349,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <div class="card" style="padding:3.4mm 4.2mm; border-left:3.5px solid #1D4ED8;">
       <div style="font-size:7.4pt; font-weight:700; color:#1D4ED8; margin-bottom:0.8mm;">Core architectural thesis</div>
       <p style="margin:0; font-size:8.9pt; color:#1F2937; line-height:1.45;">
-        Most “AI EdTech” wraps static problems in a chat box—leaving passive consumption intact while letting LLMs hallucinate algebra. <strong>AxiomEngine cleanly separates creative pedagogy (AI) from mathematical truth and vector rendering (deterministic engines).</strong>
+        Most “AI EdTech” wraps static problems in a chat box, leaving passive consumption intact while letting LLMs hallucinate algebra. <strong>AxiomEngine cleanly separates creative pedagogy (AI) from mathematical truth and vector rendering (deterministic engines).</strong>
       </p>
     </div>
 
@@ -368,14 +368,14 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       <div class="card-white" style="border-top:2.5px solid #B45309;">
         <div class="mono" style="font-size:14.5pt; font-weight:600; color:#B45309; margin-bottom:0.6mm;">~$0.65</div>
         <div style="font-weight:700; font-size:8pt; margin-bottom:0.8mm;">Batch compute · 1,000 Qs</div>
-        <p style="margin:0; font-size:7.1pt; color:#4B5563; line-height:1.36;">With OpenAI <strong>gpt-6-luna</strong> Batch API ($0.05/1M in · $0.25/1M out), all 1,000 Qs compile for under a dollar—&lt;$0.001 per question.</p>
+        <p style="margin:0; font-size:7.1pt; color:#4B5563; line-height:1.36;">With OpenAI <strong>gpt-6-luna</strong> Batch API ($0.05/1M in · $0.25/1M out), all 1,000 Qs compile for under a dollar (&lt;$0.001 per question).</p>
       </div>
     </div>
 
     <!-- Edge-to-Edge Browser-Framed Hero Showcase (ZERO letterboxing!) -->
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.4mm;">
-        <span style="font-size:7.6pt; font-weight:700; color:#111827;">Live prototype showcase — Newton’s Lab (Lunar Rover · Action &amp; Reaction)</span>
+        <span style="font-size:7.6pt; font-weight:700; color:#111827;">Live prototype showcase - Newton’s Lab (Lunar Rover · Action &amp; Reaction)</span>
         <span class="mono" style="font-size:6.8pt; color:#047857; font-weight:600;">12/12 unit tests · Touch drag-to-push</span>
       </div>
       <div style="border:1px solid #C8C4B9; border-radius:7px; overflow:hidden; background:#0B1221;">
@@ -428,7 +428,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <span>System Design & Automated Compilation</span>
   </div>
 
-  <div class="section-kicker">Architecture — 1,000-question transformation pipeline</div>
+  <div class="section-kicker">Architecture - 1,000-question transformation pipeline</div>
   <h2 class="page-title">Compiling static textbooks into parameterized learning objects</h2>
   <p class="page-lead">
     Rather than prompting an LLM once per student at runtime (slow, expensive, error-prone), <strong>AxiomEngine</strong> runs an offline 6-stage compiler once per question bank. Every question emits a versioned, mathematically verified JSON Intermediate Representation (IR) that drives visuals, anti-memorization variants, and tutoring deterministically.
@@ -437,7 +437,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
   <!-- Crisp Full-Width Vector SVG Architecture Diagram -->
   <div class="card-white" style="padding:2.6mm 3mm; margin-bottom:3.4mm;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm; margin-bottom:1.4mm;">
-      <span style="font-size:7.5pt; font-weight:600; color:#111827;">Figure 1 — AxiomEngine 6-stage compilation pipeline</span>
+      <span style="font-size:7.5pt; font-weight:600; color:#111827;">Figure 1 - AxiomEngine 6-stage compilation pipeline</span>
       <span class="mono" style="font-size:6.3pt; color:#6B7280; white-space:nowrap;">Blue = AI · Green = Deterministic gate · Slate = Runtime</span>
     </div>
     <svg viewBox="0 0 740 182" width="100%" style="max-height:46mm; display:block;" aria-label="AxiomEngine 6-stage architecture diagram">
@@ -579,7 +579,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       <div class="card" style="padding:2.3mm 3mm;">
         <div style="font-weight:700; font-size:7.9pt; margin-bottom:0.8mm; color:#111827;">Edge-case stratification</div>
         <p style="margin:0; font-size:7.1pt; color:#374151; line-height:1.36;">
-          AxiomEngine enforces mastery quotas—ensuring each student encounters at least one <em>stiction hold</em> (<span class="mono">F ≤ fₛ,max</span>) and one <em>breakaway</em> variant per topic.
+          AxiomEngine enforces mastery quotas, ensuring each student encounters at least one <em>stiction hold</em> (<span class="mono">F ≤ fₛ,max</span>) and one <em>breakaway</em> variant per topic.
         </p>
       </div>
       <div class="card" style="background:#EFF6FF; border-color:#BFDBFE; padding:2.3mm 3mm;">
@@ -594,7 +594,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
   <!-- Batch Economics Table -->
   <div class="card-white" style="padding:2.8mm 3.4mm;">
     <div style="font-size:7.6pt; font-weight:700; color:#111827; margin-bottom:1.5mm;">
-      Batch economics &amp; throughput — transforming all 1,000 engineering questions
+      Batch economics &amp; throughput - transforming all 1,000 engineering questions
     </div>
     <table class="clean">
       <thead>
@@ -657,7 +657,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
   </div>
 
   <div class="section-kicker">Pedagogy &amp; reliability engineering</div>
-  <h2 class="page-title">Diagnosing <em>why</em> students miss—and catching AI errors first</h2>
+  <h2 class="page-title">Diagnosing <em>why</em> students miss, and catching AI errors first</h2>
   <p class="page-lead">
     Effective STEM software does two things relentlessly well: it activates student intuition <strong>before</strong> revealing answers (Predict–Observe–Explain), and it guarantees that no hallucinated formula ever reaches a learner’s screen.
   </p>
@@ -665,7 +665,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
   <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:3.4mm; margin-bottom:3.4mm;">
     <!-- Left Column: POE Loop SVG -->
     <div class="card-white" style="display:flex; flex-direction:column; gap:2mm; padding:2.6mm 3mm;">
-      <div style="font-size:7.6pt; font-weight:700; color:#111827;">Figure 2 — Predict–Observe–Explain (POE) active recall loop</div>
+      <div style="font-size:7.6pt; font-weight:700; color:#111827;">Figure 2 - Predict–Observe–Explain (POE) active recall loop</div>
       <svg viewBox="0 0 380 116" width="100%" style="max-height:30mm; display:block;" aria-label="Predict Observe Explain active recall cycle">
         <defs>
           <marker id="poe-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
@@ -698,30 +698,30 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       </svg>
 
       <div style="font-size:7.6pt; color:#374151; line-height:1.42; background:#F7F6F2; border:1px solid #E7E4DC; border-radius:4px; padding:2.5mm 3mm;">
-        <strong>Hybrid tutor architecture:</strong> Deterministic algebraic detectors classify 80–90% of predictable errors in <em>&lt;1 ms at zero API cost</em>. Only open-ended student questions fall through to a constrained LLM injected with the verified IR—with a strict system rule prohibiting spoiler answers.
+        <strong>Hybrid tutor architecture:</strong> Deterministic algebraic detectors classify 80–90% of predictable errors in <em>&lt;1 ms at zero API cost</em>. Only open-ended student questions fall through to a constrained LLM injected with the verified IR; a strict system rule prohibiting spoiler answers.
       </div>
     </div>
 
     <!-- Right Column: 4-Gate Zero-Hallucination Harness -->
     <div class="card-white" style="display:flex; flex-direction:column; gap:1.6mm; padding:2.6mm 3mm;">
-      <div style="font-size:7.6pt; font-weight:700; color:#111827;">Figure 3 — 4-gate symbolic &amp; visual verification harness</div>
+      <div style="font-size:7.6pt; font-weight:700; color:#111827;">Figure 3 - 4-gate symbolic &amp; visual verification harness</div>
 
       <div style="display:flex; flex-direction:column; gap:1.3mm;">
         <div style="display:flex; gap:2mm; align-items:flex-start; background:#FAF9F6; border:1px solid #E7E4DC; border-radius:4px; padding:1.4mm 2mm;">
           <span class="badge badge-blue mono" style="flex-shrink:0;">G1</span>
-          <div style="font-size:6.95pt; line-height:1.28;"><strong>Schema &amp; Invariants (Pydantic / AJV)</strong> — Rejects missing fields, invalid renderer IDs, or impossible <span class="mono">μₖ &gt; μₛ</span>.</div>
+          <div style="font-size:6.95pt; line-height:1.28;"><strong>Schema &amp; Invariants (Pydantic / AJV)</strong> - Rejects missing fields, invalid renderer IDs, or impossible <span class="mono">μₖ &gt; μₛ</span>.</div>
         </div>
         <div style="display:flex; gap:2mm; align-items:flex-start; background:#FAF9F6; border:1px solid #E7E4DC; border-radius:4px; padding:1.4mm 2mm;">
           <span class="badge badge-green mono" style="flex-shrink:0;">G2</span>
-          <div style="font-size:6.95pt; line-height:1.28;"><strong>Symbolic Equivalence (SymPy)</strong> — Checks <span class="mono">simplify(llm - ref) == 0</span> and piecewise breakaway continuity.</div>
+          <div style="font-size:6.95pt; line-height:1.28;"><strong>Symbolic Equivalence (SymPy)</strong> - Checks <span class="mono">simplify(llm - ref) == 0</span> and piecewise breakaway continuity.</div>
         </div>
         <div style="display:flex; gap:2mm; align-items:flex-start; background:#FAF9F6; border:1px solid #E7E4DC; border-radius:4px; padding:1.4mm 2mm;">
           <span class="badge badge-amber mono" style="flex-shrink:0;">G3</span>
-          <div style="font-size:6.95pt; line-height:1.28;"><strong>Dimensional Analysis (Pint)</strong> — Validates SI compatibility on every term (<span class="mono">kg·m/s² == N</span>, never <span class="mono">N − kg</span>).</div>
+          <div style="font-size:6.95pt; line-height:1.28;"><strong>Dimensional Analysis (Pint)</strong> - Validates SI compatibility on every term (<span class="mono">kg·m/s² == N</span>, never <span class="mono">N − kg</span>).</div>
         </div>
         <div style="display:flex; gap:2mm; align-items:flex-start; background:#FAF9F6; border:1px solid #E7E4DC; border-radius:4px; padding:1.4mm 2mm;">
           <span class="badge badge-indigo mono" style="flex-shrink:0;">G4</span>
-          <div style="font-size:6.95pt; line-height:1.28;"><strong>Fuzz &amp; Render QA (NumPy + Chrome)</strong> — 250 draws check zero NaN/div-by-zero; headless checks flag clipped labels.</div>
+          <div style="font-size:6.95pt; line-height:1.28;"><strong>Fuzz &amp; Render QA (NumPy + Chrome)</strong> - 250 draws check zero NaN/div-by-zero; headless checks flag clipped labels.</div>
         </div>
       </div>
 
@@ -754,7 +754,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
           <td><span class="mono" style="font-size:6.4pt; font-weight:600; color:#B45309;">LINEAR_SCALING_TRAP</span></td>
           <td class="mono" style="font-size:6.6pt;">ans ≈ a₁ / 2<br/>(while μₖ &gt; 0)</td>
           <td>Pulse amber <strong>W</strong> &amp; red <strong>f</strong> vectors growing 2×</td>
-          <td>“Mass doubled to 30 kg—what else grew besides inertia?”</td>
+          <td>“Mass doubled to 30 kg; what else grew besides inertia?”</td>
           <td>One-click flip to <em>Ice Sled</em> (μₖ = 0.03) to see a₁/2 hold</td>
         </tr>
         <tr>
@@ -804,7 +804,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     </div>
     <div>
       <div style="font-weight:700; font-size:8pt; color:#111827; margin-bottom:1mm;">2. Discipline-specific engagement</div>
-      <p style="margin:0; font-size:7.4pt; color:#374151; line-height:1.38;">Mechanical engineers can learn with cranes; aerospace students with lunar rovers; robotics majors with wheeled AGVs—zero extra math authoring cost.</p>
+      <p style="margin:0; font-size:7.4pt; color:#374151; line-height:1.38;">Mechanical engineers can learn with cranes; aerospace students with lunar rovers; robotics majors with wheeled AGVs; zero extra math authoring cost.</p>
     </div>
     <div>
       <div style="font-weight:700; font-size:8pt; color:#111827; margin-bottom:1mm;">3. Zero-key accessibility</div>
@@ -822,20 +822,20 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
 <section class="page" id="page-4">
   <div class="running-header">
     <span><strong>AxiomEngine</strong> · Creative Engineering Challenge</span>
-    <span>Live Prototype Showcase — Newton’s Lab</span>
+    <span>Live Prototype Showcase - Newton’s Lab</span>
   </div>
 
-  <div class="section-kicker">Working proof of concept — built with Vite, React, TypeScript &amp; Vitest</div>
+  <div class="section-kicker">Working proof of concept - built with Vite, React, TypeScript &amp; Vitest</div>
   <h2 class="page-title">Newton’s Lab: every concept wired to real physics</h2>
   <p class="page-lead">
-    All three screenshots below were captured directly from the live running prototype at 2× DPR. Zero hardcoded mock states—every vector arrow, slider notch, equation term, and graph point is driven by a pure fixed-timestep solver (<span class="mono">Δt = 1/120 s</span>) with explicit static-vs-kinetic stiction capture.
+    All three screenshots below were captured directly from the live running prototype at 2× DPR. Zero hardcoded mock states; every vector arrow, slider notch, equation term, and graph point is driven by a pure fixed-timestep solver (<span class="mono">Δt = 1/120 s</span>) with explicit static-vs-kinetic stiction capture.
   </p>
 
   <!-- Zero-Letterbox Asymmetric Gallery: Challenge 2 (Left) + All 3 Worlds (Right) -->
   <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:3.4mm; margin-bottom:3.4mm; align-items:start;">
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm; margin-bottom:1.2mm;">
-        <span style="font-size:7.3pt; font-weight:700; color:#111827;">A. Quiz — “Double the mass” POE trap diagnosis</span>
+        <span style="font-size:7.3pt; font-weight:700; color:#111827;">A. Quiz - “Double the mass” POE trap diagnosis</span>
         <span class="badge badge-amber" style="font-size:6.2pt;">2.53 vs 1.06 m/s²</span>
       </div>
       <div style="border:1px solid #C8C4B9; border-radius:6px; overflow:hidden; background:#FFFFFF;">
@@ -846,7 +846,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <div style="display:flex; flex-direction:column; gap:3mm;">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1mm;">
-          <span style="font-size:7.2pt; font-weight:700; color:#111827;">B. Learn view — Warehouse Crate + narrator</span>
+          <span style="font-size:7.2pt; font-weight:700; color:#111827;">B. Learn view - Warehouse Crate + narrator</span>
           <span class="mono" style="font-size:6.1pt; color:#6B7280;">W=196 N · fₖ=62.8 N</span>
         </div>
         <div style="border:1px solid #C8C4B9; border-radius:6px; overflow:hidden; background:#FFFFFF;">
@@ -855,7 +855,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1mm;">
-          <span style="font-size:7.2pt; font-weight:700; color:#111827;">C. 1st Law — Alpine Ice Sled (inertia glide)</span>
+          <span style="font-size:7.2pt; font-weight:700; color:#111827;">C. 1st Law - Alpine Ice Sled (inertia glide)</span>
           <span class="mono" style="font-size:6.1pt; color:#6B7280;">v=4.3 m/s · f=5.9 N</span>
         </div>
         <div style="border:1px solid #C8C4B9; border-radius:6px; overflow:hidden; background:#E8F6FE;">
@@ -864,7 +864,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1mm;">
-          <span style="font-size:7.2pt; font-weight:700; color:#111827;">D. 3rd Law — Lunar Rover + reaction pairs</span>
+          <span style="font-size:7.2pt; font-weight:700; color:#111827;">D. 3rd Law - Lunar Rover + reaction pairs</span>
           <span class="mono" style="font-size:6.1pt; color:#6B7280;">g=1.62 · W=32 N</span>
         </div>
         <div style="border:1px solid #C8C4B9; border-radius:6px; overflow:hidden; background:#0B1221;">
@@ -909,10 +909,10 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <span>Scaling Across 1,000 Engineering Math &amp; Physics Questions</span>
   </div>
 
-  <div class="section-kicker">Reusable renderer registry — horizontal scalability</div>
+  <div class="section-kicker">Reusable renderer registry - horizontal scalability</div>
   <h2 class="page-title">8 parametric engines power 92% of an entire engineering bank</h2>
   <p class="page-lead">
-    The secret to scaling beyond Newton’s Laws isn’t building 1,000 bespoke React pages—it’s building a compact registry of <strong>8 composable visual engines</strong> parameterized by our Canonical Problem IR. Adding 100 new circuit or eigenvalue problems requires <em>zero new frontend code</em>.
+    The secret to scaling beyond Newton’s Laws isn’t building 1,000 bespoke React pages; it’s building a compact registry of <strong>8 composable visual engines</strong> parameterized by our Canonical Problem IR. Adding 100 new circuit or eigenvalue problems requires <em>zero new frontend code</em>.
   </p>
 
   <!-- 8-Tile Engine Registry Grid -->
@@ -1106,7 +1106,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
         For the ~<strong>150 highest-drop-off bottleneck problems</strong> identified by telemetry, the exact same verified IR auto-renders 10–15 second silent captioned micro-animations via <strong>Manim</strong> (for proofs &amp; calculus) or <strong>Remotion</strong> (for clean UI-synced vector walkthroughs).
       </p>
       <div style="font-size:7.1pt; color:#4338CA; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:4px; padding:2mm 2.5mm; font-weight:500;">
-        Result: Every student gets an interactive lab first—plus a 12-second crystal-clear visual recap only when stuck.
+        Result: Every student gets an interactive lab first, plus a 12-second crystal-clear visual recap only when stuck.
       </div>
     </div>
   </div>
@@ -1132,7 +1132,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
 
   <!-- 12-Week Rollout Timeline SVG -->
   <div class="card-white" style="padding:3.8mm 4mm; margin-bottom:4.8mm;">
-    <div style="font-size:8pt; font-weight:700; color:#111827; margin-bottom:2.5mm;">Figure 4 — 90-day staged rollout plan</div>
+    <div style="font-size:8pt; font-weight:700; color:#111827; margin-bottom:2.5mm;">Figure 4 - 90-day staged rollout plan</div>
     <svg viewBox="0 0 720 122" width="100%" aria-label="90-day rollout roadmap">
       <!-- Track line -->
       <line x1="20" y1="22" x2="700" y2="22" stroke="#DDDAD1" stroke-width="3" stroke-linecap="round"/>
@@ -1178,7 +1178,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <div class="kpi-card" style="border-top-color:#047857;">
       <div class="mono" style="font-size:15pt; font-weight:700; color:#047857; margin-bottom:0.8mm;">≥75%</div>
       <div style="font-weight:700; font-size:7.8pt; color:#111827; margin-bottom:0.8mm;">Misconception recovery</div>
-      <div style="font-size:6.9pt; color:#4B5563; line-height:1.34;">Students who resolve a flagged trap within 2 Socratic hints—without spoilers.</div>
+      <div style="font-size:6.9pt; color:#4B5563; line-height:1.34;">Students who resolve a flagged trap within 2 Socratic hints, without spoilers.</div>
     </div>
     <div class="kpi-card" style="border-top-color:#B45309;">
       <div class="mono" style="font-size:15pt; font-weight:700; color:#B45309; margin-bottom:0.8mm;">&lt;0.5%</div>
@@ -1238,7 +1238,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     <div style="flex:1;">
       <h3 style="color:#FFFFFF; font-size:15pt; margin-bottom:1.5mm;">Thank you for reviewing AxiomEngine &amp; Newton’s Lab</h3>
       <p style="margin:0 0 3mm; font-size:8pt; color:#D1D5DB; line-height:1.45;">
-        Every piece of this challenge—from the deterministic physics kernel and Vitest suite to the canonical JSON IR and this compiled pitch deck—was engineered to reflect how I approach real EdTech products: <strong>pair AI creativity with rigorous engineering verification so learners gain durable intuition.</strong>
+        Every piece of this challenge (from the deterministic physics kernel and Vitest suite to the canonical JSON IR and this compiled pitch deck) was engineered to reflect how I approach real EdTech products: <strong>pair AI creativity with rigorous engineering verification so learners gain durable intuition.</strong>
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:4.5mm; font-size:7.8pt;">
         <a href="${safeLive}" style="color:#93C5FD; text-decoration:underline;">Live Prototype ↗</a>

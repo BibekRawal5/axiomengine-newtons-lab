@@ -115,7 +115,7 @@ async function run() {
     await cdp.send('Page.navigate', { url: APP_URL });
     await sleep(1700);
 
-    // 1. V3 Hero — Warehouse Crate (Full header + compact Learn + Stage + Live Narrator + Controls)
+    // 1. V3 Hero - Warehouse Crate (Full header + compact Learn + Stage + Live Narrator + Controls)
     await cdp.eval(`(() => {
       const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Compare heavy vs. light'));
       if (btn) btn.click();
@@ -142,7 +142,7 @@ async function run() {
         return { x: Math.max(0, Math.floor(r.left)), y: Math.max(0, Math.floor(r.top)), width: Math.ceil(r.width), height: Math.ceil(r.height) };
       })()`);
 
-    // 2. V3 Lunar Rover — tight crisp scene crop (Earthrise sky + thruster + exterior 3rd Law pairs!)
+    // 2. V3 Lunar Rover - tight crisp scene crop (Earthrise sky + thruster + exterior 3rd Law pairs!)
     await cdp.eval(`(() => {
       const law3 = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Action & Reaction'));
       if (law3) law3.click();
@@ -168,7 +168,7 @@ async function run() {
     });
     console.log('Saved shot_hero_lunar.png + shot_lunar_full.png');
 
-    // 3. V3 Alpine Ice Sled — tight crisp scene crop verifying zero-overlap exterior Friction 5.9 N!
+    // 3. V3 Alpine Ice Sled - tight crisp scene crop verifying zero-overlap exterior Friction 5.9 N!
     await cdp.eval(`(() => {
       const law1 = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Law of Inertia'));
       if (law1) law1.click();

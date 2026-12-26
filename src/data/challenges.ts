@@ -82,7 +82,7 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
       shortTitle: 'Will it budge?',
       lawFocus: '1st Law & stiction threshold',
       skinId: 'warehouse_crate',
-      prompt: `A ${mass} kg crate sits at rest on concrete (μₛ = ${muStatic.toFixed(2)}, μₖ = ${muKinetic.toFixed(2)}). The ram applies a steady ${appliedForce} N push. Does it stay at rest or break away—and what is its initial acceleration?`,
+      prompt: `A ${mass} kg crate sits at rest on concrete (μₛ = ${muStatic.toFixed(2)}, μₖ = ${muKinetic.toFixed(2)}). The ram applies a steady ${appliedForce} N push. Does it stay at rest or break away, and what is its initial acceleration?`,
       setupSummary: `m = ${mass} kg, F = ${appliedForce} N, μₛ = ${muStatic.toFixed(2)}, μₖ = ${muKinetic.toFixed(2)}, g = 9.81 m/s²`,
       params: { appliedForce, mass, muStatic, muKinetic, gravity: g },
       trueMotionState: actualStatic ? 'static' : 'kinetic',
@@ -130,7 +130,7 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
       answerUnit: 'm/s²',
       correctValue: Number(a2.toFixed(2)),
       tolerance: 0.15,
-      explainSummary: `Doubling mass only halves acceleration when net force stays constant. Here, friction also doubles from ${(muKinetic * m1 * g).toFixed(1)} N to ${(muKinetic * m2 * g).toFixed(1)} N, shrinking F_net sharply from ${(appliedForce - muKinetic * m1 * g).toFixed(1)} N to ${(appliedForce - muKinetic * m2 * g).toFixed(1)} N—so a₂ drops to ${a2.toFixed(2)} m/s², far below a₁/2 = ${(a1 / 2).toFixed(2)} m/s².`,
+      explainSummary: `Doubling mass only halves acceleration when net force stays constant. Here, friction also doubles from ${(muKinetic * m1 * g).toFixed(1)} N to ${(muKinetic * m2 * g).toFixed(1)} N, shrinking F_net sharply from ${(appliedForce - muKinetic * m1 * g).toFixed(1)} N to ${(appliedForce - muKinetic * m2 * g).toFixed(1)} N; so a₂ drops to ${a2.toFixed(2)} m/s², far below a₁/2 = ${(a1 / 2).toFixed(2)} m/s².`,
     };
   }
 
@@ -170,7 +170,7 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
     answerUnit: 'N',
     correctValue: Number(moonForce.toFixed(1)),
     tolerance: 3.0,
-    explainSummary: `Gravity cuts weight—and therefore kinetic friction—by 6× (from ${(muKinetic * mass * gEarth).toFixed(1)} N down to ${(muKinetic * mass * gMoon).toFixed(1)} N). Yet inertial mass stays ${mass} kg, so accelerating it at ${targetA.toFixed(1)} m/s² still demands m·a = ${(mass * targetA).toFixed(1)} N. Total thrust: ${(muKinetic * mass * gMoon).toFixed(1)} + ${(mass * targetA).toFixed(1)} = ${moonForce.toFixed(1)} N.`,
+    explainSummary: `Gravity cuts weight (and therefore kinetic friction) by 6× (from ${(muKinetic * mass * gEarth).toFixed(1)} N down to ${(muKinetic * mass * gMoon).toFixed(1)} N). Yet inertial mass stays ${mass} kg, so accelerating it at ${targetA.toFixed(1)} m/s² still demands m·a = ${(mass * targetA).toFixed(1)} N. Total thrust: ${(muKinetic * mass * gMoon).toFixed(1)} + ${(mass * targetA).toFixed(1)} = ${moonForce.toFixed(1)} N.`,
   };
 }
 

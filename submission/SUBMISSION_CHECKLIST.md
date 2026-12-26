@@ -1,17 +1,17 @@
-# Submission Checklist — Option A (PDF + Live Hosted Website + Optional Video)
+# Submission Checklist - Option A (PDF + Live Hosted Website + Optional Video)
 
 Follow these 4 quick steps before Monday's deadline to ship a razor-sharp submission package.
 
 ## 1. Deploy *Newton’s Lab* Live (2 minutes)
 
-### Option 1A — Vercel (Fastest, Recommended)
+### Option 1A - Vercel (Fastest, Recommended)
 ```bash
 cd /media/bibek/NewVolume/EduTask
 npx vercel --prod
 ```
 Copy your live HTTPS URL (for example, `https://newtons-lab-yourname.vercel.app`).
 
-### Option 1B — GitHub Pages (Already Pre-Configured!)
+### Option 1B - GitHub Pages (Already Pre-Configured!)
 1. Push this repo to GitHub on branch `main`.
 2. In your repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
 3. Wait ~60 seconds for `.github/workflows/deploy.yml` to finish; copy your `https://<user>.github.io/<repo>/` URL.

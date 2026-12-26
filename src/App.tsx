@@ -589,7 +589,7 @@ export default function App() {
 
       <footer className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 text-xs text-ink-subtle flex flex-wrap items-center justify-between gap-2">
         <span>
-          Interactive proof of concept for <strong className="text-ink-muted">AxiomEngine</strong> — turning static engineering Math &amp; Physics problems into visual, guided labs.
+          Interactive proof of concept for <strong className="text-ink-muted">AxiomEngine</strong> - turning static engineering Math &amp; Physics problems into visual, guided labs.
         </span>
         <span className="font-mono text-[11px]">
           <span className="hidden md:inline">Space: Play/Pause · R: Reset · ←/→: Push · 1–3: World · </span>

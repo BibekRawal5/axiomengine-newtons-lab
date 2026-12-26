@@ -80,7 +80,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
   const [turns, setTurns] = useState<ChatTurn[]>([
     {
       role: 'assistant',
-      text: 'Drop either an OpenAI key (defaults to gpt-6-luna) or a Gemini key—I automatically use whichever is available. Every reply is grounded in the verified simulation IR without spoiling the final answer.',
+      text: 'Drop either an OpenAI key (defaults to gpt-6-luna) or a Gemini key; I automatically use whichever is available. Every reply is grounded in the verified simulation IR without spoiling the final answer.',
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -112,7 +112,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
     const trimmed = question.trim();
     if (!trimmed) return;
     if (!activeCreds) {
-      setError('Paste an OpenAI key (gpt-6-luna) or Gemini key—or close this modal to keep using the built-in zero-latency Socratic hints.');
+      setError('Paste an OpenAI key (gpt-6-luna) or Gemini key, or close this modal to keep using the built-in zero-latency Socratic hints.');
       return;
     }
 
@@ -226,7 +226,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
               />
               {activeCreds
                 ? `Active: ${activeCreds.provider === 'openai' ? 'OpenAI' : 'Gemini'} (${activeCreds.model})`
-                : 'No key added yet — session only'}
+                : 'No key added yet - session only'}
             </span>
 
             {hasBothKeys && (

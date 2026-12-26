@@ -207,7 +207,7 @@ export function ChallengePanel({
             </button>
           </div>
           <p className="text-[11.5px] text-ink-subtle">
-            Prediction locks before simulation runs—revealing any gap between intuition and physics directly on the graphs above.
+            Prediction locks before simulation runs; revealing any gap between intuition and physics directly on the graphs above.
           </p>
         </div>
       )}

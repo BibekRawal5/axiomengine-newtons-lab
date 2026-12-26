@@ -31,12 +31,12 @@ export const NEWTON_LAWS: LawLesson[] = [
     number: 1,
     title: 'Law of Inertia',
     shortTitle: '1st Law · Inertia',
-    tagline: 'Objects keep doing what they are already doing—until an unbalanced push stops them.',
+    tagline: 'Objects keep doing what they are already doing, until an unbalanced push stops them.',
     formulaBadge: 'Balanced forces → steady motion',
     coreIdea:
       'If nothing pushes an object harder than friction holds it back, it stays completely still. And once something is already sliding, it naturally wants to keep gliding forever unless friction or a wall slows it down.',
     analogy:
-      'Think of sliding a mug across a wet counter or coasting on ice skates after you stop kicking—it glides far because almost nothing pushes back.',
+      'Think of sliding a mug across a wet counter or coasting on ice skates after you stop kicking; it glides far because almost nothing pushes back.',
     watchFor:
       'We launched the Ice Sled already moving at 4.5 m/s with zero push force. Watch how long it glides with only tiny ice friction slowing it down.',
     actionLabel: 'Watch inertia glide on ice',
@@ -62,7 +62,7 @@ export const NEWTON_LAWS: LawLesson[] = [
     tagline: 'Bigger pushes speed things up faster; heavier objects resist changing speed.',
     formulaBadge: 'a = net force ÷ mass',
     coreIdea:
-      'Motion only changes when one force beats another. The leftover “net force” speeds the object up—and the heavier the mass, the harder it is to accelerate. On rough ground, heavier crates also press harder into the floor, increasing friction.',
+      'Motion only changes when one force beats another. The leftover “net force” speeds the object up, and the heavier the mass, the harder it is to accelerate. On rough ground, heavier crates also press harder into the floor, increasing friction.',
     analogy:
       'Pushing an empty shopping cart feels effortless; pushing the exact same cart piled high with groceries needs a much harder shove to pick up speed.',
     watchFor:
@@ -100,7 +100,7 @@ export const NEWTON_LAWS: LawLesson[] = [
     coreIdea:
       'Forces always travel in matched pairs. When the rover’s wheels press down on the Moon, the lunar soil pushes right back up. When the thruster shoves forward, gas shoots backward. Because each arrow acts on a different object, they never cancel each other out.',
     analogy:
-      'When you push off a pool wall with your feet, your feet shove the wall backward—and the wall shoves you forward into the water.',
+      'When you push off a pool wall with your feet, your feet shove the wall backward, and the wall shoves you forward into the water.',
     watchFor:
       'Solid colored arrows act on the rover. Dashed grey arrows show the hidden twin forces pushing back on the lunar ground and thruster.',
     actionLabel: 'Reveal Lunar reaction pairs',
@@ -149,7 +149,7 @@ export function narrateLivePhysics(
       return {
         tone: 'idle',
         headline: `Resting on ${surface}`,
-        body: `Nothing is pushing horizontally yet, so the ${obj} stays put. Drag the blue handle right on the canvas—or slide Push force—to feel static grip resist.`,
+        body: `Nothing is pushing horizontally yet, so the ${obj} stays put. Drag the blue handle right on the canvas (or slide Push force) to feel static grip resist.`,
       };
     }
     const pct = fMax > 0.1 ? Math.round((fMag / fMax) * 100) : 100;
@@ -169,7 +169,7 @@ export function narrateLivePhysics(
           : 'Slowing down from surface friction',
       body:
         skin.id === 'ice_sled'
-          ? `With zero push force, only tiny ice friction (${fricMag.toFixed(1)} N) nibbles at the sled’s momentum—it keeps gliding forward just as Newton’s 1st Law predicts.`
+          ? `With zero push force, only tiny ice friction (${fricMag.toFixed(1)} N) nibbles at the sled’s momentum; it keeps gliding forward just as Newton’s 1st Law predicts.`
           : `No forward push remains, so ${surface} friction (${fricMag.toFixed(1)} N) gently drags the ${obj} backward until it comes cleanly to a stop.`,
     };
   }
@@ -177,7 +177,7 @@ export function narrateLivePhysics(
   if (pushingOpposite) {
     return {
       tone: 'braking',
-      headline: 'Active braking — push opposes motion',
+      headline: 'Active braking - push opposes motion',
       body: `Both your ${fMag.toFixed(0)} N reverse push and ${fricMag.toFixed(1)} N surface friction work together against the motion, slowing the ${obj} sharply.`,
     };
   }
@@ -185,7 +185,7 @@ export function narrateLivePhysics(
   if (state.regime === 'cruising') {
     return {
       tone: 'coasting',
-      headline: 'Balanced glide — constant speed',
+      headline: 'Balanced glide - constant speed',
       body: `Your ${fMag.toFixed(0)} N push perfectly balances ${fricMag.toFixed(1)} N of sliding friction. Net force is zero, so speed stays locked steady.`,
     };
   }
@@ -195,14 +195,14 @@ export function narrateLivePhysics(
   if (state.netForce * (state.velocity || params.appliedForce) < 0) {
     return {
       tone: 'braking',
-      headline: 'Friction is winning — slowing down',
+      headline: 'Friction is winning - slowing down',
       body: `Sliding friction (${fricMag.toFixed(1)} N) is stronger than your ${fMag.toFixed(0)} N push, creating a backward pull that trims speed by ${aMag.toFixed(2)} m/s every second.`,
     };
   }
 
   return {
     tone: 'accelerating',
-    headline: `Accelerating — ${aMag.toFixed(2)} m/s faster every second`,
+    headline: `Accelerating - ${aMag.toFixed(2)} m/s faster every second`,
     body: `Your ${fMag.toFixed(0)} N push beats ${surface} friction (${fricMag.toFixed(1)} N), leaving ${netMag.toFixed(1)} N of leftover force to speed up the ${params.mass.toFixed(0)} kg ${obj}.`,
   };
 }

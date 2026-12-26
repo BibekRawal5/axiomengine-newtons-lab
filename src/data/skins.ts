@@ -35,7 +35,7 @@ export const SKINS: Record<SkinId, SkinConfig> = {
     defaultMuStatic: 0.45,
     defaultMuKinetic: 0.32,
     tagline: 'Everyday baseline with distinct static breakaway and sliding friction.',
-    transferInsight: 'On Earth (g = 9.81 m/s²), normal force is high—so friction dominates at low thrust.',
+    transferInsight: 'On Earth (g = 9.81 m/s²), normal force is high, so friction dominates at low thrust.',
     accentColor: '#92400E',
     surfaceTint: '#D8D4CA',
     skyTint: '#F4F3EE',
