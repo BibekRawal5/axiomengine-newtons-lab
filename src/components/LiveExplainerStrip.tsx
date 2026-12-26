@@ -28,11 +28,11 @@ export function LiveExplainerStrip({ params, state, skin }: LiveExplainerStripPr
   };
 
   const badgeTone: Record<typeof narration.tone, string> = {
-    idle: 'bg-slate-100 text-slate-800',
-    holding: 'bg-amber-50 text-amber-900',
-    accelerating: 'bg-blue-50 text-blue-900',
-    coasting: 'bg-emerald-50 text-emerald-900',
-    braking: 'bg-red-50 text-red-900',
+    idle: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+    holding: 'bg-amber-50 text-amber-900 dark:bg-amber-950/65 dark:text-amber-200',
+    accelerating: 'bg-blue-50 text-blue-900 dark:bg-blue-950/65 dark:text-blue-200',
+    coasting: 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950/65 dark:text-emerald-200',
+    braking: 'bg-red-50 text-red-900 dark:bg-red-950/65 dark:text-red-200',
   };
 
   return (
@@ -71,7 +71,7 @@ export function LiveExplainerStrip({ params, state, skin }: LiveExplainerStripPr
             <span className="text-vec-applied font-medium">Your push</span>
             <span className="font-mono font-semibold text-vec-applied">{fPush.toFixed(0)} N</span>
           </div>
-          <div className="relative h-2.5 rounded-full bg-[#ECEAE3] overflow-visible">
+          <div className="relative h-2.5 rounded-full bg-track overflow-visible">
             <div
               className="h-full rounded-full bg-vec-applied transition-all duration-150"
               style={{ width: `${pushPct}%` }}
@@ -95,7 +95,7 @@ export function LiveExplainerStrip({ params, state, skin }: LiveExplainerStripPr
             </span>
             <span className="font-mono font-semibold text-vec-friction">{fGrip.toFixed(1)} N</span>
           </div>
-          <div className="relative h-2.5 rounded-full bg-[#ECEAE3] overflow-hidden">
+          <div className="relative h-2.5 rounded-full bg-track overflow-hidden">
             <div
               className="h-full rounded-full bg-vec-friction transition-all duration-150"
               style={{ width: `${gripPct}%` }}

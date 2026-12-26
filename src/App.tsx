@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, MoveUpRight, PlayCircle, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, Moon, MoveUpRight, PlayCircle, Sparkles, Sun } from 'lucide-react';
 import {
   generateChallengeVariant,
   type ChallengeId,
@@ -64,6 +64,20 @@ export default function App() {
   const [showMathDetails, setShowMathDetails] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   );
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false,
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('newtonslab-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors in private contexts
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F7F6F2');
+  }, [isDark]);
 
   // Challenge POE state
   const [challengeId, setChallengeId] = useState<ChallengeId>('will_it_budge');
@@ -150,6 +164,9 @@ export default function App() {
         handleSwitchSkin('lunar_rover');
       } else if (e.key === '3') {
         handleSwitchSkin('ice_sled');
+      } else if (e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        setIsDark((v) => !v);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -339,7 +356,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             <nav
               aria-label="Workspace mode"
-              className="inline-flex rounded-lg border border-line bg-[#F3F1EC] p-0.5"
+              className="inline-flex rounded-lg border border-line bg-surface-muted p-0.5"
             >
               {(
                 [
@@ -353,8 +370,8 @@ export default function App() {
                   onClick={() => handleModeChange(tab.id)}
                   className={`rounded-md px-2.5 sm:px-3 py-1.5 min-h-[34px] text-xs font-medium ${
                     mode === tab.id
-                      ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                      : 'text-ink-muted hover:text-ink hover:bg-white/60'
+                      ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
+                      : 'text-ink-muted hover:text-ink hover:bg-surface/60'
                   }`}
                 >
                   {tab.label}
@@ -365,12 +382,12 @@ export default function App() {
                 onClick={() => handleModeChange('challenges')}
                 className={`rounded-md px-2.5 sm:px-3 py-1.5 min-h-[34px] text-xs font-medium inline-flex items-center gap-1.5 ${
                   mode === 'challenges'
-                    ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                    : 'text-ink-muted hover:text-ink hover:bg-white/60'
+                    ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
+                    : 'text-ink-muted hover:text-ink hover:bg-surface/60'
                 }`}
               >
                 <span>Quiz</span>
-                <span className="rounded-full bg-[#EEF2FF] text-vec-net px-1.5 py-0 font-mono text-[10.5px] tabular-nums">
+                <span className="rounded-full bg-indigo-50 dark:bg-indigo-950/65 text-vec-net px-1.5 py-0 font-mono text-[10.5px] tabular-nums">
                   {completedChallenges.length}/3
                 </span>
               </button>
@@ -379,7 +396,7 @@ export default function App() {
             <div
               role="group"
               aria-label="Choose world scenario"
-              className="inline-flex rounded-lg border border-line bg-[#F3F1EC] p-0.5"
+              className="inline-flex rounded-lg border border-line bg-surface-muted p-0.5"
             >
               {SKIN_LIST.map((s) => {
                 const active = skinId === s.id;
@@ -390,7 +407,9 @@ export default function App() {
                     onClick={() => handleSwitchSkin(s.id)}
                     aria-pressed={active}
                     className={`rounded-md px-2.5 py-1.5 min-h-[34px] text-xs font-medium ${
-                      active ? 'bg-ink text-white shadow-sm' : 'text-ink-muted hover:text-ink hover:bg-white/60'
+                      active
+                        ? 'bg-ink text-white dark:bg-blue-600 dark:text-white shadow-sm'
+                        : 'text-ink-muted hover:text-ink hover:bg-surface/60'
                     }`}
                   >
                     {s.shortName}
@@ -401,10 +420,10 @@ export default function App() {
 
             <a
               href="./demo.html"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-[#FAF9F6] hover:border-ink-subtle"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-surface-subtle hover:border-ink-subtle"
               title="Watch the 90-second annotated walkthrough video"
             >
-              <PlayCircle className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <PlayCircle className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               <span className="hidden sm:inline">90s demo</span>
             </a>
 
@@ -412,10 +431,26 @@ export default function App() {
               type="button"
               onClick={() => setLiveAiOpen(true)}
               aria-label="Open optional Live AI Tutor"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-[#FAF9F6] hover:border-ink-subtle"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-surface-subtle hover:border-ink-subtle"
             >
               <Sparkles className="w-3.5 h-3.5 text-vec-applied" aria-hidden="true" />
               <span className="hidden lg:inline">AI tutor</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsDark((v) => !v)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={isDark}
+              title={isDark ? 'Light mode (D)' : 'Dark mode (D)'}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-surface-subtle hover:border-ink-subtle"
+            >
+              {isDark ? (
+                <Sun className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
             </button>
           </div>
         </div>
@@ -463,6 +498,7 @@ export default function App() {
               showThirdLaw={showThirdLaw}
               highlightVectors={highlightVectors}
               isRunning={sim.isRunning}
+              isDark={isDark}
               lockedForPrediction={mode === 'challenges' && stage === 'predict'}
               onDragForce={(f) => handlePatchParams({ appliedForce: f })}
             />
@@ -476,8 +512,8 @@ export default function App() {
                   aria-pressed={showVectors}
                   className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                     showVectors
-                      ? 'bg-white text-ink border-line-strong shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
-                      : 'bg-[#F3F1EC] text-ink-muted border-line hover:text-ink'
+                      ? 'bg-surface text-ink border-line-strong shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                      : 'bg-surface-muted text-ink-muted border-line hover:text-ink'
                   }`}
                 >
                   {showVectors ? (
@@ -496,8 +532,8 @@ export default function App() {
                   aria-pressed={fbdIsolation}
                   className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                     fbdIsolation
-                      ? 'bg-ink text-white border-ink'
-                      : 'bg-white text-ink-muted border-line hover:text-ink'
+                      ? 'bg-ink text-white border-ink dark:bg-blue-600 dark:text-white dark:border-blue-500'
+                      : 'bg-surface text-ink-muted border-line hover:text-ink'
                   }`}
                 >
                   <Eye className="w-3.5 h-3.5" aria-hidden="true" />
@@ -512,8 +548,8 @@ export default function App() {
                   aria-pressed={showThirdLaw}
                   className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                     showThirdLaw
-                      ? 'bg-slate-800 text-white border-slate-800'
-                      : 'bg-white text-ink-muted border-line hover:text-ink'
+                      ? 'bg-slate-800 text-white border-slate-800 dark:bg-blue-600 dark:text-white dark:border-blue-500'
+                      : 'bg-surface text-ink-muted border-line hover:text-ink'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -552,7 +588,7 @@ export default function App() {
             type="button"
             onClick={() => setShowMathDetails((v) => !v)}
             aria-expanded={showMathDetails}
-            className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 flex items-center justify-between text-left hover:bg-[#FAF9F6] transition-colors"
+            className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 flex items-center justify-between text-left hover:bg-surface-subtle transition-colors"
           >
             <span className="text-sm font-medium text-ink">
               Equations &amp; live motion graphs <span className="text-xs font-normal text-ink-subtle ml-1">(for deeper inspection)</span>
@@ -575,6 +611,7 @@ export default function App() {
                 ghostTrace={sim.ghostTrace}
                 ghostLabel={sim.ghostLabel}
                 breakawayTime={sim.state.breakawayTime}
+                isDark={isDark}
                 predictedAccel={predictedAccelLine}
                 predictedAccelLabel={
                   predictedAccelLine !== null ? `Predicted: ${predictedAccelLine.toFixed(2)} m/s²` : undefined
@@ -592,7 +629,7 @@ export default function App() {
           Interactive proof of concept for <strong className="text-ink-muted">AxiomEngine</strong> - turning static engineering Math &amp; Physics problems into visual, guided labs.
         </span>
         <span className="font-mono text-[11px]">
-          <span className="hidden md:inline">Space: Play/Pause · R: Reset · ←/→: Push · 1–3: World · </span>
+          <span className="hidden md:inline">Space: Play/Pause · R: Reset · ←/→: Push · 1–3: World · D: Theme · </span>
           Touch &amp; keyboard friendly
         </span>
       </footer>

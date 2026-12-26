@@ -5,6 +5,7 @@ interface TelemetryChartsProps {
   ghostTrace: TelemetryPoint[] | null;
   ghostLabel: string | null;
   breakawayTime: number | null;
+  isDark?: boolean;
   predictedAccel?: number | null;
   predictedAccelLabel?: string;
 }
@@ -17,6 +18,7 @@ interface MiniPlotProps {
   ghostTrace: TelemetryPoint[] | null;
   accessor: (pt: TelemetryPoint) => number;
   breakawayTime: number | null;
+  isDark: boolean;
   referenceLine?: { value: number; label: string; color: string } | null;
   defaultRange: [number, number];
   latestValue: number;
@@ -30,10 +32,19 @@ function MiniPlot({
   ghostTrace,
   accessor,
   breakawayTime,
+  isDark,
   referenceLine,
   defaultRange,
   latestValue,
 }: MiniPlotProps) {
+  const gridStroke = isDark ? '#1E293B' : '#ECEAE3';
+  const axisStroke = isDark ? '#334155' : '#C8C4B9';
+  const zeroStroke = isDark ? '#475569' : '#9CA3AF';
+  const tickFill = isDark ? '#94A3B8' : '#6B7280';
+  const endpointRing = isDark ? '#111827' : '#FFFFFF';
+  const refPillBg = isDark ? '#0F172A' : '#FFFFFF';
+  const breakColor = isDark ? '#F87171' : '#DC2626';
+  const breakLabelFill = isDark ? '#FCA5A5' : '#B91C1C';
   const width = 460;
   const height = 148;
   const pad = { top: 14, right: 16, bottom: 26, left: 46 };
@@ -104,7 +115,7 @@ function MiniPlot({
               y1={mapY(tick)}
               x2={width - pad.right}
               y2={mapY(tick)}
-              stroke="#ECEAE3"
+              stroke={gridStroke}
               strokeWidth={1}
             />
             <text
@@ -112,7 +123,7 @@ function MiniPlot({
               y={mapY(tick) + 3.5}
               textAnchor="end"
               fontSize="10"
-              fill="#6B7280"
+              fill={tickFill}
               fontFamily='"JetBrains Mono", monospace'
             >
               {tick.toFixed(1)}
@@ -121,8 +132,8 @@ function MiniPlot({
         ))}
 
         {/* Axes */}
-        <line x1={pad.left} y1={pad.top} x2={pad.left} y2={height - pad.bottom} stroke="#C8C4B9" strokeWidth={1} />
-        <line x1={pad.left} y1={height - pad.bottom} x2={width - pad.right} y2={height - pad.bottom} stroke="#C8C4B9" strokeWidth={1} />
+        <line x1={pad.left} y1={pad.top} x2={pad.left} y2={height - pad.bottom} stroke={axisStroke} strokeWidth={1} />
+        <line x1={pad.left} y1={height - pad.bottom} x2={width - pad.right} y2={height - pad.bottom} stroke={axisStroke} strokeWidth={1} />
 
         {/* Zero reference */}
         {showZero && (
@@ -131,7 +142,7 @@ function MiniPlot({
             y1={zeroY}
             x2={width - pad.right}
             y2={zeroY}
-            stroke="#9CA3AF"
+            stroke={zeroStroke}
             strokeWidth={1}
             strokeDasharray="3 3"
           />
@@ -145,16 +156,16 @@ function MiniPlot({
               y1={pad.top}
               x2={mapX(breakawayTime)}
               y2={height - pad.bottom}
-              stroke="#DC2626"
+              stroke={breakColor}
               strokeWidth={1}
               strokeDasharray="3 3"
-              opacity={0.7}
+              opacity={0.75}
             />
             <text
               x={Math.min(width - pad.right - 2, mapX(breakawayTime) + 4)}
               y={pad.top + 10}
               fontSize="9.5"
-              fill="#B91C1C"
+              fill={breakLabelFill}
               fontFamily='"Plus Jakarta Sans", sans-serif'
               fontWeight="600"
             >
@@ -193,8 +204,8 @@ function MiniPlot({
               width={132}
               height={15}
               rx={3}
-              fill="#FFFFFF"
-              fillOpacity={0.92}
+              fill={refPillBg}
+              fillOpacity={0.94}
               stroke={referenceLine.color}
               strokeWidth={0.8}
             />
@@ -231,7 +242,7 @@ function MiniPlot({
             cy={mapY(accessor(lastPt))}
             r={3.5}
             fill={color}
-            stroke="#FFFFFF"
+            stroke={endpointRing}
             strokeWidth={1.4}
           />
         )}
@@ -244,7 +255,7 @@ function MiniPlot({
             y={height - 8}
             textAnchor={idx === 0 ? 'start' : idx === 2 ? 'end' : 'middle'}
             fontSize="10"
-            fill="#6B7280"
+            fill={tickFill}
             fontFamily='"JetBrains Mono", monospace'
           >
             {t.toFixed(1)}s
@@ -260,6 +271,7 @@ export function TelemetryCharts({
   ghostTrace,
   ghostLabel,
   breakawayTime,
+  isDark = false,
   predictedAccel,
   predictedAccelLabel,
 }: TelemetryChartsProps) {
@@ -271,28 +283,30 @@ export function TelemetryCharts({
         <MiniPlot
           title="Velocity v(t)"
           unit="m/s"
-          color="#1D4ED8"
+          color={isDark ? '#60A5FA' : '#1D4ED8'}
           history={history}
           ghostTrace={ghostTrace}
           accessor={(pt) => pt.v}
           breakawayTime={breakawayTime}
+          isDark={isDark}
           defaultRange={[0, 8]}
           latestValue={latest.v}
         />
         <MiniPlot
           title="Acceleration a(t)"
           unit="m/s²"
-          color="#4338CA"
+          color={isDark ? '#818CF8' : '#4338CA'}
           history={history}
           ghostTrace={ghostTrace}
           accessor={(pt) => pt.a}
           breakawayTime={breakawayTime}
+          isDark={isDark}
           referenceLine={
             predictedAccel !== null && predictedAccel !== undefined
               ? {
                   value: predictedAccel,
                   label: predictedAccelLabel ?? `Predicted: ${predictedAccel.toFixed(2)} m/s²`,
-                  color: '#DC2626',
+                  color: isDark ? '#F87171' : '#DC2626',
                 }
               : null
           }

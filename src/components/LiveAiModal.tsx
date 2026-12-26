@@ -186,7 +186,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="live-ai-title"
@@ -205,7 +205,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close Live AI dialog"
-            className="rounded-md p-1.5 text-ink-muted hover:text-ink hover:bg-[#F3F2ED]"
+            className="rounded-md p-1.5 text-ink-muted hover:text-ink hover:bg-surface-muted"
           >
             <X className="w-4 h-4" />
           </button>
@@ -217,8 +217,8 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium ${
                 activeCreds
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'bg-[#FAF9F6] border-line text-ink-subtle'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                  : 'bg-surface-subtle border-line text-ink-subtle'
               }`}
             >
               <span
@@ -230,14 +230,14 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
             </span>
 
             {hasBothKeys && (
-              <div className="inline-flex rounded-md border border-line bg-[#F3F1EC] p-0.5">
+              <div className="inline-flex rounded-md border border-line bg-surface-muted p-0.5">
                 {(['openai', 'gemini'] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setPreferredProvider(p)}
                     className={`rounded px-2 py-0.5 text-[11px] font-medium ${
-                      preferredProvider === p ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
+                      preferredProvider === p ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     {p === 'openai' ? 'gpt-6-luna' : 'Gemini'}
@@ -260,12 +260,12 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
                 value={openaiKey}
                 onChange={(e) => updateOpenaiKey(e.target.value)}
                 placeholder="sk-..."
-                className="w-full rounded-md border border-line-strong bg-white px-2.5 py-1.5 font-mono text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
+                className="w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
               />
             </div>
             <div>
               <label htmlFor="gemini-key" className="flex items-center gap-1 text-[11.5px] font-medium text-ink mb-1">
-                <KeyRound className="w-3 h-3 text-emerald-700" aria-hidden="true" />
+                <KeyRound className="w-3 h-3 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                 Gemini key (optional fallback)
               </label>
               <input
@@ -274,19 +274,19 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
                 value={geminiKey}
                 onChange={(e) => updateGeminiKey(e.target.value)}
                 placeholder="AIza..."
-                className="w-full rounded-md border border-line-strong bg-white px-2.5 py-1.5 font-mono text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
+                className="w-full rounded-md border border-line-strong bg-surface px-2.5 py-1.5 font-mono text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
               />
             </div>
           </div>
 
-          <div className="custom-scroll rounded-lg border border-line bg-[#FAF9F6] p-3 h-48 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
+          <div className="custom-scroll rounded-lg border border-line bg-surface-subtle p-3 h-48 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
             {turns.map((turn, idx) => (
               <div
                 key={idx}
                 className={`rounded-md px-3 py-2 ${
                   turn.role === 'user'
-                    ? 'bg-blue-50 border border-blue-200 text-blue-950 ml-8'
-                    : 'bg-white border border-line text-ink mr-4'
+                    ? 'bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-950 dark:text-blue-100 ml-8'
+                    : 'bg-surface border border-line text-ink mr-4'
                 }`}
               >
                 {turn.text}
@@ -305,7 +305,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
           </div>
 
           {error && (
-            <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-md px-2.5 py-1.5">
+            <p className="text-xs text-red-700 dark:text-red-200 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-md px-2.5 py-1.5">
               {error}
             </p>
           )}
@@ -319,13 +319,13 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
                 if (e.key === 'Enter' && !loading) void askTutor();
               }}
               placeholder="Ask about friction, inertia, or Lunar gravity…"
-              className="flex-1 rounded-md border border-line-strong bg-white px-3 py-2 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
+              className="flex-1 rounded-md border border-line-strong bg-surface px-3 py-2 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
             />
             <button
               type="button"
               disabled={loading}
               onClick={() => void askTutor()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-ink text-white px-3 py-2 text-xs font-medium hover:bg-[#1F2937] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-ink text-white dark:bg-blue-600 dark:hover:bg-blue-500 px-3 py-2 text-xs font-medium hover:bg-[#1F2937] disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               Ask

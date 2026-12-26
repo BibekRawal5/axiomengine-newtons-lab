@@ -13,6 +13,7 @@ interface SimulationCanvasProps {
   showThirdLaw: boolean;
   highlightVectors: VectorId[];
   isRunning: boolean;
+  isDark?: boolean;
   lockedForPrediction?: boolean;
   onDragForce?: (newForce: number) => void;
 }
@@ -29,6 +30,7 @@ export function SimulationCanvas({
   showThirdLaw,
   highlightVectors,
   isRunning,
+  isDark = false,
   lockedForPrediction = false,
   onDragForce,
 }: SimulationCanvasProps) {
@@ -102,7 +104,13 @@ export function SimulationCanvas({
     const bgAlpha = fbdIsolation ? 0.1 : 1;
 
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = fbdIsolation ? '#FAF9F6' : '#F4F3EE';
+    ctx.fillStyle = fbdIsolation
+      ? isDark
+        ? '#0F172A'
+        : '#FAF9F6'
+      : isDark
+        ? '#0B1120'
+        : '#F4F3EE';
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
@@ -181,21 +189,33 @@ export function SimulationCanvas({
       drawRidge(0.07, '#3D4D66', [44, 62, 36, 52, 28]);
       drawRidge(0.15, '#59677E', [24, 34, 18, 28, 20]);
     } else if (skin.id === 'ice_sled') {
-      // Soft atmospheric alpine dawn sky
+      // Soft atmospheric alpine dawn sky (or twilight arctic sky in dark mode)
       const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-      sky.addColorStop(0, '#A6D8FA');
-      sky.addColorStop(0.55, '#DCF1FE');
-      sky.addColorStop(1, '#F8FAFC');
+      if (isDark) {
+        sky.addColorStop(0, '#0F172A');
+        sky.addColorStop(0.55, '#1B3456');
+        sky.addColorStop(1, '#294A73');
+      } else {
+        sky.addColorStop(0, '#A6D8FA');
+        sky.addColorStop(0.55, '#DCF1FE');
+        sky.addColorStop(1, '#F8FAFC');
+      }
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, groundY);
 
-      // Gentle low winter sun bloom
+      // Gentle low winter sun bloom (or silver arctic moon in dark mode)
       const sunX = w * 0.8;
       const sunY = groundY * 0.32;
       const sunGlow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 120);
-      sunGlow.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-      sunGlow.addColorStop(0.32, 'rgba(224, 242, 254, 0.55)');
-      sunGlow.addColorStop(1, 'rgba(224, 242, 254, 0)');
+      if (isDark) {
+        sunGlow.addColorStop(0, 'rgba(226, 232, 240, 0.82)');
+        sunGlow.addColorStop(0.32, 'rgba(148, 163, 184, 0.24)');
+        sunGlow.addColorStop(1, 'rgba(148, 163, 184, 0)');
+      } else {
+        sunGlow.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        sunGlow.addColorStop(0.32, 'rgba(224, 242, 254, 0.55)');
+        sunGlow.addColorStop(1, 'rgba(224, 242, 254, 0)');
+      }
       ctx.fillStyle = sunGlow;
       ctx.beginPath();
       ctx.arc(sunX, sunY, 120, 0, Math.PI * 2);
@@ -203,7 +223,7 @@ export function SimulationCanvas({
 
       // Soft cirrus cloud wisps
       const cloudOff = -((scrollPx * 0.03) % (w + 260));
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
+      ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(255, 255, 255, 0.52)';
       for (let i = 0; i < 4; i += 1) {
         const cx = ((cloudOff + i * 280) % (w + 260) + (w + 260)) % (w + 260) - 100;
         const cy = 54 + (i % 2) * 32;
@@ -250,15 +270,21 @@ export function SimulationCanvas({
         }
       };
 
-      drawRange(0.05, '#B2CCE0', null, [92, 68, 118, 76, 102, 58]);
-      drawRange(0.11, '#94B6D0', null, [56, 84, 48, 72, 42]);
-      drawRange(0.18, 'rgba(126, 177, 210, 0.5)', null, [30, 42, 22, 36, 26]);
+      drawRange(0.05, isDark ? '#223C5E' : '#B2CCE0', null, [92, 68, 118, 76, 102, 58]);
+      drawRange(0.11, isDark ? '#1A3150' : '#94B6D0', null, [56, 84, 48, 72, 42]);
+      drawRange(0.18, isDark ? 'rgba(30, 58, 95, 0.65)' : 'rgba(126, 177, 210, 0.5)', null, [30, 42, 22, 36, 26]);
     } else {
-      // Sunlit Architectural Warehouse Bay
+      // Architectural Warehouse Bay (sunlit in light mode, moody evening studio in dark mode)
       const wall = ctx.createLinearGradient(0, 0, 0, groundY);
-      wall.addColorStop(0, '#E8E4DC');
-      wall.addColorStop(0.65, '#F2EFE8');
-      wall.addColorStop(1, '#FAF9F5');
+      if (isDark) {
+        wall.addColorStop(0, '#161F30');
+        wall.addColorStop(0.65, '#1E293B');
+        wall.addColorStop(1, '#263348');
+      } else {
+        wall.addColorStop(0, '#E8E4DC');
+        wall.addColorStop(0.65, '#F2EFE8');
+        wall.addColorStop(1, '#FAF9F5');
+      }
       ctx.fillStyle = wall;
       ctx.fillRect(0, 0, w, groundY);
 
@@ -267,8 +293,13 @@ export function SimulationCanvas({
       const bOff = -((scrollPx * 0.14) % beamSpacing);
       for (let x = bOff - beamSpacing; x < w + beamSpacing; x += beamSpacing) {
         const beam = ctx.createLinearGradient(x + 30, 0, x + 90, groundY);
-        beam.addColorStop(0, 'rgba(255, 252, 240, 0.65)');
-        beam.addColorStop(1, 'rgba(255, 252, 240, 0)');
+        if (isDark) {
+          beam.addColorStop(0, 'rgba(148, 163, 184, 0.08)');
+          beam.addColorStop(1, 'rgba(148, 163, 184, 0)');
+        } else {
+          beam.addColorStop(0, 'rgba(255, 252, 240, 0.65)');
+          beam.addColorStop(1, 'rgba(255, 252, 240, 0)');
+        }
         ctx.fillStyle = beam;
         ctx.beginPath();
         ctx.moveTo(x + 42, 0);
@@ -279,15 +310,15 @@ export function SimulationCanvas({
         ctx.fill();
 
         // Steel structural column
-        ctx.fillStyle = '#DCD7CB';
+        ctx.fillStyle = isDark ? '#0F172A' : '#DCD7CB';
         ctx.fillRect(x, 0, 14, groundY);
-        ctx.fillStyle = '#C9C3B5';
+        ctx.fillStyle = isDark ? '#334155' : '#C9C3B5';
         ctx.fillRect(x + 14, 0, 3, groundY);
       }
       // Subtle wainscoting rail
-      ctx.fillStyle = '#E4DFD4';
+      ctx.fillStyle = isDark ? '#1A2438' : '#E4DFD4';
       ctx.fillRect(0, groundY - 40, w, 40);
-      ctx.fillStyle = '#D0C9BC';
+      ctx.fillStyle = isDark ? '#334155' : '#D0C9BC';
       ctx.fillRect(0, groundY - 42, w, 2);
     }
     ctx.restore();
@@ -295,9 +326,11 @@ export function SimulationCanvas({
     // Very subtle drafting grid on background (keeps studio precision without noise)
     ctx.save();
     ctx.strokeStyle = fbdIsolation
-      ? '#E5E2D9'
-      : skin.id === 'lunar_rover'
-        ? 'rgba(255,255,255,0.035)'
+      ? isDark
+        ? '#1E293B'
+        : '#E5E2D9'
+      : isDark || skin.id === 'lunar_rover'
+        ? 'rgba(255,255,255,0.04)'
         : 'rgba(17,24,39,0.03)';
     ctx.lineWidth = 1;
     const gridStep = 40;
@@ -321,12 +354,17 @@ export function SimulationCanvas({
     ctx.globalAlpha = fbdIsolation ? 0.18 : 1;
     if (skin.id === 'warehouse_crate') {
       const slab = ctx.createLinearGradient(0, groundY, 0, h);
-      slab.addColorStop(0, '#D4CFC4');
-      slab.addColorStop(0.2, '#C7C1B5');
-      slab.addColorStop(1, '#B4AEA1');
+      if (isDark) {
+        slab.addColorStop(0, '#1B2434');
+        slab.addColorStop(1, '#131B28');
+      } else {
+        slab.addColorStop(0, '#D4CFC4');
+        slab.addColorStop(0.2, '#C7C1B5');
+        slab.addColorStop(1, '#B4AEA1');
+      }
       ctx.fillStyle = slab;
       ctx.fillRect(0, groundY, w, h - groundY);
-      ctx.strokeStyle = '#686259';
+      ctx.strokeStyle = isDark ? '#475569' : '#686259';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
@@ -336,7 +374,7 @@ export function SimulationCanvas({
       const tile = 82;
       const off = -(scrollPx % tile);
       for (let x = off - tile; x < w + tile; x += tile) {
-        ctx.strokeStyle = 'rgba(87, 83, 78, 0.22)';
+        ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(87, 83, 78, 0.22)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(x, groundY);
@@ -378,13 +416,18 @@ export function SimulationCanvas({
     } else {
       // Translucent multi-layered glacier ice
       const ice = ctx.createLinearGradient(0, groundY, 0, h);
-      ice.addColorStop(0, '#E8F6FE');
-      ice.addColorStop(0.2, '#C2E8FC');
-      ice.addColorStop(0.68, '#85D4F8');
-      ice.addColorStop(1, '#4BBCEB');
+      if (isDark) {
+        ice.addColorStop(0, '#1E3A5F');
+        ice.addColorStop(1, '#142942');
+      } else {
+        ice.addColorStop(0, '#E8F6FE');
+        ice.addColorStop(0.2, '#C2E8FC');
+        ice.addColorStop(0.68, '#85D4F8');
+        ice.addColorStop(1, '#4BBCEB');
+      }
       ctx.fillStyle = ice;
       ctx.fillRect(0, groundY, w, h - groundY);
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeStyle = isDark ? '#7DD3FC' : '#FFFFFF';
       ctx.lineWidth = 2.4;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
@@ -394,7 +437,7 @@ export function SimulationCanvas({
       // Subtle diagonal specular light sheen across ice
       const sheenStep = 140;
       const off = -(scrollPx % sheenStep);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+      ctx.fillStyle = isDark ? 'rgba(186, 230, 253, 0.08)' : 'rgba(255, 255, 255, 0.26)';
       for (let x = off - sheenStep; x < w + sheenStep; x += sheenStep) {
         ctx.beginPath();
         ctx.moveTo(x, groundY);
@@ -417,13 +460,27 @@ export function SimulationCanvas({
       if (m % 2 !== 0) continue;
       const x = centerX + (m - state.position) * PX_PER_METER;
       if (x < -20 || x > w + 20) continue;
-      ctx.strokeStyle = fbdIsolation ? '#BDB8AC' : 'rgba(30, 41, 59, 0.5)';
+      ctx.strokeStyle = fbdIsolation
+        ? isDark
+          ? '#64748B'
+          : '#BDB8AC'
+        : isDark
+          ? 'rgba(203, 213, 225, 0.45)'
+          : 'rgba(30, 41, 59, 0.5)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(x, groundY);
       ctx.lineTo(x, groundY + 6);
       ctx.stroke();
-      ctx.fillStyle = fbdIsolation ? '#6B7280' : 'rgba(15, 23, 42, 0.72)';
+      ctx.fillStyle = fbdIsolation
+        ? isDark
+          ? '#94A3B8'
+          : '#6B7280'
+        : isDark
+          ? skin.id === 'ice_sled'
+            ? '#CBD5E1'
+            : '#94A3B8'
+          : 'rgba(15, 23, 42, 0.72)';
       ctx.fillText(`${m} m`, x, groundY + 17);
     }
     ctx.restore();
@@ -470,7 +527,7 @@ export function SimulationCanvas({
       }
       ctx.restore();
     }
-  }, [size, skin, params, state.position, state.velocity, state.time, fbdIsolation, isCompact, bodyW, bodyH, groundY, centerX, drawCenterX, centerY]);
+  }, [size, skin, params, state.position, state.velocity, state.time, fbdIsolation, isDark, isCompact, bodyW, bodyH, groundY, centerX, drawCenterX, centerY]);
 
   // Direct Manipulation Drag-to-Push Handlers
   const handlePointerDown = (e: React.PointerEvent<SVGGElement>) => {
@@ -527,6 +584,18 @@ export function SimulationCanvas({
 
   const isHighlighted = (id: VectorId) => highlightVectors.includes(id);
 
+  // Adaptive dark/light vector palette for crisp contrast against both themes
+  const vc = {
+    applied: isDark ? '#60A5FA' : '#1D4ED8',
+    friction: isDark ? '#F87171' : '#DC2626',
+    normal: isDark ? '#34D399' : '#047857',
+    weight: isDark ? '#FBBF24' : '#B45309',
+    net: isDark ? '#818CF8' : '#4338CA',
+    react: isDark ? '#E2E8F0' : '#1E293B',
+  };
+  const pillFill = isDark ? '#0F172A' : '#FFFFFF';
+  const pillOpacity = isDark ? 0.93 : 0.97;
+
   const renderPill = (
     x: number,
     y: number,
@@ -548,8 +617,8 @@ export function SimulationCanvas({
           width={estW}
           height={20}
           rx={5}
-          fill="#FFFFFF"
-          fillOpacity={0.97}
+          fill={pillFill}
+          fillOpacity={pillOpacity}
           stroke={color}
           strokeWidth={1.2}
           filter="url(#pill-shadow)"
@@ -651,12 +720,12 @@ export function SimulationCanvas({
             <feDropShadow dx="0" dy="1" stdDeviation="1.4" floodColor="#0F172A" floodOpacity="0.12" />
           </filter>
           {[
-            { id: 'arrow-applied', color: '#1D4ED8' },
-            { id: 'arrow-friction', color: '#DC2626' },
-            { id: 'arrow-normal', color: '#047857' },
-            { id: 'arrow-weight', color: '#B45309' },
-            { id: 'arrow-net', color: '#4338CA' },
-            { id: 'arrow-react', color: '#1E293B' },
+            { id: 'arrow-applied', color: vc.applied },
+            { id: 'arrow-friction', color: vc.friction },
+            { id: 'arrow-normal', color: vc.normal },
+            { id: 'arrow-weight', color: vc.weight },
+            { id: 'arrow-net', color: vc.net },
+            { id: 'arrow-react', color: vc.react },
             { id: 'arrow-react-light', color: '#E2E8F0' },
           ].map(({ id, color }) => (
             <marker
@@ -692,11 +761,11 @@ export function SimulationCanvas({
 
         {/* Pure FBD Textbook Axes */}
         {fbdIsolation && (
-          <g opacity="0.62">
-            <line x1={drawCenterX - 180} y1={centerY} x2={drawCenterX + 180} y2={centerY} stroke="#6B7280" strokeWidth="1" strokeDasharray="4 4" />
-            <line x1={drawCenterX} y1={centerY - 120} x2={drawCenterX} y2={centerY + 120} stroke="#6B7280" strokeWidth="1" strokeDasharray="4 4" />
-            <text x={drawCenterX + 186} y={centerY + 4} fontSize="11" fill="#4B5563" fontFamily='"JetBrains Mono", monospace'>+x</text>
-            <text x={drawCenterX + 7} y={centerY - 112} fontSize="11" fill="#4B5563" fontFamily='"JetBrains Mono", monospace'>+y</text>
+          <g opacity="0.7">
+            <line x1={drawCenterX - 180} y1={centerY} x2={drawCenterX + 180} y2={centerY} stroke={isDark ? '#94A3B8' : '#6B7280'} strokeWidth="1" strokeDasharray="4 4" />
+            <line x1={drawCenterX} y1={centerY - 120} x2={drawCenterX} y2={centerY + 120} stroke={isDark ? '#94A3B8' : '#6B7280'} strokeWidth="1" strokeDasharray="4 4" />
+            <text x={drawCenterX + 186} y={centerY + 4} fontSize="11" fill={isDark ? '#CBD5E1' : '#4B5563'} fontFamily='"JetBrains Mono", monospace'>+x</text>
+            <text x={drawCenterX + 7} y={centerY - 112} fontSize="11" fill={isDark ? '#CBD5E1' : '#4B5563'} fontFamily='"JetBrains Mono", monospace'>+y</text>
           </g>
         )}
 
@@ -706,12 +775,12 @@ export function SimulationCanvas({
             {/* Normal N (above vehicle roof) */}
             {vectorLayout.normalLen > 0 && (
               <g>
-                {renderArrow(drawCenterX, nStartY, drawCenterX, nEndY, '#047857', 'arrow-normal', { pulse: isHighlighted('N') })}
+                {renderArrow(drawCenterX, nStartY, drawCenterX, nEndY, vc.normal, 'arrow-normal', { pulse: isHighlighted('N') })}
                 {renderPill(
                   drawCenterX + 12,
                   (nStartY + nEndY) / 2,
                   `N ${state.normalForce.toFixed(0)} N`,
-                  '#047857',
+                  vc.normal,
                   'start',
                 )}
               </g>
@@ -720,12 +789,12 @@ export function SimulationCanvas({
             {/* Weight W (cleanly below ground line in Scene Mode) */}
             {vectorLayout.weightLen > 0 && (
               <g>
-                {renderArrow(drawCenterX, wStartY, drawCenterX, wEndY, '#B45309', 'arrow-weight', { pulse: isHighlighted('W') })}
+                {renderArrow(drawCenterX, wStartY, drawCenterX, wEndY, vc.weight, 'arrow-weight', { pulse: isHighlighted('W') })}
                 {renderPill(
                   drawCenterX + 14,
                   (wStartY + wEndY) / 2 + 4,
                   `W ${state.weightForce.toFixed(0)} N`,
-                  '#B45309',
+                  vc.weight,
                   'start',
                 )}
               </g>
@@ -734,7 +803,7 @@ export function SimulationCanvas({
             {/* Applied Push Force (100% outside front/back face!) */}
             {vectorLayout.fAppLen > 0 && (
               <g>
-                {renderArrow(pushStartX, pushY, pushEndX, pushY, '#1D4ED8', 'arrow-applied', {
+                {renderArrow(pushStartX, pushY, pushEndX, pushY, vc.applied, 'arrow-applied', {
                   pulse: isHighlighted('F_app'),
                   width: 3.4,
                 })}
@@ -744,7 +813,7 @@ export function SimulationCanvas({
                     : pushEndX + vectorLayout.fAppDir * (onDragForce && !lockedForPrediction ? 28 : 10),
                   isCompact ? pushY - 22 : pushY,
                   `Push ${Math.abs(params.appliedForce).toFixed(0)} N`,
-                  '#1D4ED8',
+                  vc.applied,
                   isCompact ? (vectorLayout.fAppDir > 0 ? 'end' : 'start') : vectorLayout.fAppDir > 0 ? 'start' : 'end',
                 )}
               </g>
@@ -753,7 +822,7 @@ export function SimulationCanvas({
             {/* Friction Force (100% outside trailing edge along ground!) */}
             {vectorLayout.fFricLen > 0 && (
               <g>
-                {renderArrow(fricStartX, fricY, fricEndX, fricY, '#DC2626', 'arrow-friction', {
+                {renderArrow(fricStartX, fricY, fricEndX, fricY, vc.friction, 'arrow-friction', {
                   pulse: isHighlighted('f'),
                   width: 3.1,
                 })}
@@ -761,7 +830,7 @@ export function SimulationCanvas({
                   fricEndX + vectorLayout.fFricDir * 10,
                   fricY - 2,
                   `${state.regime === 'static' ? 'Grip' : 'Friction'} ${Math.abs(state.frictionForce).toFixed(1)} N`,
-                  '#DC2626',
+                  vc.friction,
                   vectorLayout.fFricDir > 0 ? 'start' : 'end',
                 )}
               </g>
@@ -770,7 +839,7 @@ export function SimulationCanvas({
             {/* Net Force F_net (dedicated clean sky lane above Normal tip) */}
             {vectorLayout.netLen > 0 && (
               <g>
-                {renderArrow(drawCenterX, netY, drawCenterX + vectorLayout.netDir * vectorLayout.netLen, netY, '#4338CA', 'arrow-net', {
+                {renderArrow(drawCenterX, netY, drawCenterX + vectorLayout.netDir * vectorLayout.netLen, netY, vc.net, 'arrow-net', {
                   dashed: true,
                   width: 2.6,
                   pulse: isHighlighted('F_net'),
@@ -779,7 +848,7 @@ export function SimulationCanvas({
                   drawCenterX + vectorLayout.netDir * (vectorLayout.netLen + 10),
                   netY,
                   `Net ${state.netForce.toFixed(1)} N`,
-                  '#4338CA',
+                  vc.net,
                   vectorLayout.netDir > 0 ? 'start' : 'end',
                 )}
               </g>
@@ -795,7 +864,7 @@ export function SimulationCanvas({
                       groundY + 12,
                       drawCenterX - 34,
                       Math.min(size.height - 28, groundY + 12 + Math.max(24, vectorLayout.weightLen * 0.85)),
-                      '#1E293B',
+                      vc.react,
                       'arrow-react',
                       { dashed: true, width: 2.2 },
                     )}
@@ -803,7 +872,7 @@ export function SimulationCanvas({
                       drawCenterX - 46,
                       Math.min(size.height - 32, groundY + 26 + vectorLayout.weightLen * 0.3),
                       '−N on ground',
-                      '#1E293B',
+                      vc.react,
                       'end',
                     )}
                   </g>
@@ -815,8 +884,8 @@ export function SimulationCanvas({
                       centerY - 26,
                       boxLeft - (vectorLayout.fAppDir > 0 ? 12 + Math.min(58, vectorLayout.fAppLen * 0.65) : -(bodyW + 12 + Math.min(58, vectorLayout.fAppLen * 0.65))),
                       centerY - 26,
-                      skin.id === 'lunar_rover' && !fbdIsolation ? '#E2E8F0' : '#1E293B',
-                      skin.id === 'lunar_rover' && !fbdIsolation ? 'arrow-react-light' : 'arrow-react',
+                      (isDark || skin.id === 'lunar_rover') && !fbdIsolation ? '#E2E8F0' : vc.react,
+                      (isDark || skin.id === 'lunar_rover') && !fbdIsolation ? 'arrow-react-light' : 'arrow-react',
                       { dashed: true, width: 2.3 },
                     )}
                     {renderPill(
@@ -825,7 +894,7 @@ export function SimulationCanvas({
                         : boxRight + 22 + Math.min(58, vectorLayout.fAppLen * 0.65),
                       centerY - 26,
                       `−Push on ${skin.id === 'lunar_rover' ? 'jet' : 'ram'}`,
-                      '#1E293B',
+                      vc.react,
                       vectorLayout.fAppDir > 0 ? 'end' : 'start',
                     )}
                   </g>
@@ -837,7 +906,7 @@ export function SimulationCanvas({
 
         {/* Textbook Center-of-Mass Dot ONLY in Pure FBD Mode (keeps vehicle art clean!) */}
         {fbdIsolation && (
-          <circle cx={drawCenterX} cy={centerY} r={6} fill="#111827" stroke="#FFFFFF" strokeWidth={2} />
+          <circle cx={drawCenterX} cy={centerY} r={6} fill={isDark ? '#F1F5F9' : '#111827'} stroke={isDark ? '#0F172A' : '#FFFFFF'} strokeWidth={2} />
         )}
 
         {/* Sleek Exterior Drag-to-Push Handle (no blocking black tooltip over art!) */}
@@ -870,8 +939,8 @@ export function SimulationCanvas({
               cx={handleX}
               cy={handleY}
               r={isDragging ? 11.8 : isHandleHovered ? 11 : 9.5}
-              fill="#FFFFFF"
-              stroke="#1D4ED8"
+              fill={isDark ? '#0F172A' : '#FFFFFF'}
+              stroke={vc.applied}
               strokeWidth={isDragging ? 3 : isHandleHovered ? 2.5 : 2.1}
               filter="url(#pill-shadow)"
               style={{ transition: 'r 120ms ease, stroke-width 120ms ease' }}
@@ -879,7 +948,7 @@ export function SimulationCanvas({
             <path
               d={`M ${handleX - 4.4} ${handleY} L ${handleX + 4.4} ${handleY} M ${handleX - 2.2} ${handleY - 2.3} L ${handleX - 4.7} ${handleY} L ${handleX - 2.2} ${handleY + 2.3} M ${handleX + 2.2} ${handleY - 2.3} L ${handleX + 4.7} ${handleY} L ${handleX + 2.2} ${handleY + 2.3}`}
               fill="none"
-              stroke="#1D4ED8"
+              stroke={vc.applied}
               strokeWidth={1.6}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -891,32 +960,32 @@ export function SimulationCanvas({
 
       {/* Clean Top HUD Bar */}
       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-        <span className="rounded-md bg-white/94 border border-line/80 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
+        <span className="rounded-md bg-surface/92 border border-line/80 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
           {skin.environmentLabel}
         </span>
 
-        <div className="rounded-md bg-white/94 border border-line/80 px-2.5 py-1 flex items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px] tabular-nums text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] shrink-0">
+        <div className="rounded-md bg-surface/92 border border-line/80 px-2.5 py-1 flex items-center gap-2 font-mono text-[10.5px] sm:text-[11.5px] tabular-nums text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] shrink-0">
           <span><strong>{state.velocity.toFixed(1)}</strong> m/s</span>
           <span className="text-line-strong">|</span>
           <span><strong>{state.position.toFixed(1)}</strong> m</span>
-          <span className={`inline-block w-2 h-2 rounded-full ${isRunning ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+          <span className={`inline-block w-2 h-2 rounded-full ${isRunning ? 'bg-emerald-500' : 'bg-slate-400'}`} />
         </div>
       </div>
 
       {/* Clean Bottom Metadata Strip */}
       <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-        <span className="text-[10.5px] sm:text-[11px] font-medium text-ink bg-white/92 px-2 py-0.5 rounded border border-line/70 truncate">
+        <span className="text-[10.5px] sm:text-[11px] font-medium text-ink bg-surface/92 px-2 py-0.5 rounded border border-line/70 truncate">
           {skin.name} · g = {params.gravity.toFixed(2)} m/s²
           {!lockedForPrediction && onDragForce && !isCompact ? ' · Drag ↔ handle to push' : ''}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
           {state.breakawayTime !== null && state.breakawayTime > 0.01 && (
-            <span className="hidden sm:inline text-[10.5px] font-mono tabular-nums text-red-800 bg-red-50/95 border border-red-200 px-2 py-0.5 rounded">
+            <span className="hidden sm:inline text-[10.5px] font-mono tabular-nums text-red-800 dark:text-red-200 bg-red-50/95 dark:bg-red-950/90 border border-red-200 dark:border-red-800/80 px-2 py-0.5 rounded">
               Breakaway {state.breakawayTime.toFixed(2)}s
             </span>
           )}
           {showVectors && (
-            <span className="rounded bg-white/92 border border-line/70 px-2 py-0.5 font-mono text-[10px] tabular-nums text-ink-subtle">
+            <span className="rounded bg-surface/92 border border-line/70 px-2 py-0.5 font-mono text-[10px] tabular-nums text-ink-subtle">
               1 px = {vectorLayout.newtonsPerPx.toFixed(1)} N
             </span>
           )}

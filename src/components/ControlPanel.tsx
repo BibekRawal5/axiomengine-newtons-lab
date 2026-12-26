@@ -84,7 +84,7 @@ export function ControlPanel({
           </p>
         </div>
         {lockedForPrediction && (
-          <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-medium text-amber-900">
+          <span className="rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 px-2 py-0.5 text-[11px] font-medium text-amber-900 dark:text-amber-200">
             Locked
           </span>
         )}
@@ -104,7 +104,7 @@ export function ControlPanel({
                 disabled={lockedForPrediction}
                 onClick={() => onChangeParams({ appliedForce: Math.max(fMin, params.appliedForce - 10) })}
                 aria-label="Decrease push force by 10 Newtons"
-                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-[#FAF9F6] text-xs font-mono font-bold text-ink hover:bg-[#ECEAE3] hover:border-line-strong disabled:opacity-40"
+                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-surface-subtle text-xs font-mono font-bold text-ink hover:bg-surface-muted hover:border-line-strong disabled:opacity-40"
               >
                 −
               </button>
@@ -117,7 +117,7 @@ export function ControlPanel({
                 disabled={lockedForPrediction}
                 onClick={() => onChangeParams({ appliedForce: Math.min(fMax, params.appliedForce + 10) })}
                 aria-label="Increase push force by 10 Newtons"
-                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-[#FAF9F6] text-xs font-mono font-bold text-ink hover:bg-[#ECEAE3] hover:border-line-strong disabled:opacity-40"
+                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-surface-subtle text-xs font-mono font-bold text-ink hover:bg-surface-muted hover:border-line-strong disabled:opacity-40"
               >
                 +
               </button>
@@ -150,12 +150,12 @@ export function ControlPanel({
               value={params.appliedForce}
               onChange={(e) => onChangeParams({ appliedForce: Number(e.target.value) })}
               className="lab-slider relative z-10"
-              style={{ ['--slider-accent' as string]: '#1D4ED8' }}
+              style={{ ['--slider-accent' as string]: 'var(--color-vec-applied)' }}
             />
           </div>
           <div className="flex justify-between text-[11px] text-ink-subtle mt-1.5 tabular-nums">
             <span>← Left</span>
-            <span className="text-red-700 font-medium">
+            <span className="text-red-700 dark:text-red-400 font-medium">
               Grip notch: {fSMax.toFixed(0)} N
             </span>
             <span>Right →</span>
@@ -181,11 +181,11 @@ export function ControlPanel({
             value={params.mass}
             onChange={(e) => onChangeParams({ mass: Number(e.target.value) })}
             className="lab-slider"
-            style={{ ['--slider-accent' as string]: '#111827' }}
+            style={{ ['--slider-accent' as string]: 'var(--color-ink)' }}
           />
           <div className="flex justify-between text-[11px] text-ink-subtle mt-1.5 tabular-nums">
             <span>5 kg</span>
-            <span className="text-amber-800 font-medium">
+            <span className="text-amber-800 dark:text-amber-400 font-medium">
               Weighs {weightN.toFixed(0)} N on {worldName}
             </span>
             <span>50 kg</span>
@@ -199,7 +199,7 @@ export function ControlPanel({
           type="button"
           disabled={lockedForPrediction}
           onClick={onTogglePlay}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink text-white px-3 py-2.5 text-sm font-medium hover:bg-[#1F2937] disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied focus-visible:ring-offset-1"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink text-white px-3 py-2.5 text-sm font-medium hover:bg-[#1F2937] dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied focus-visible:ring-offset-1"
         >
           {isRunning ? (
             <>
@@ -222,7 +222,7 @@ export function ControlPanel({
           onClick={onStep}
           title="Step forward 0.1 s"
           aria-label="Step forward 0.1 seconds"
-          className="inline-flex items-center justify-center rounded-lg border border-line-strong bg-white px-2.5 py-2 text-ink hover:bg-[#F3F2ED] disabled:opacity-45 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center rounded-lg border border-line-strong bg-surface px-2.5 py-2 text-ink hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed"
         >
           <StepForward className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -231,7 +231,7 @@ export function ControlPanel({
           onClick={onReset}
           title="Reset simulation"
           aria-label="Reset simulation"
-          className="inline-flex items-center justify-center rounded-lg border border-line-strong bg-white px-2.5 py-2 text-ink hover:bg-[#F3F2ED]"
+          className="inline-flex items-center justify-center rounded-lg border border-line-strong bg-surface px-2.5 py-2 text-ink hover:bg-surface-muted"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -257,7 +257,7 @@ export function ControlPanel({
         </button>
 
         {showAdvanced && (
-          <div className="mt-2.5 space-y-3 rounded-lg bg-[#FAF9F6] border border-line p-3">
+          <div className="mt-2.5 space-y-3 rounded-lg bg-surface-subtle border border-line p-3">
             <div>
               <div className="flex items-center justify-between text-xs mb-1">
                 <label htmlFor="slider-mus" className="font-medium text-ink flex items-center gap-1.5">
@@ -316,7 +316,7 @@ export function ControlPanel({
                 type="button"
                 disabled={state.time <= 0.05}
                 onClick={onSaveGhost}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-line-strong bg-white px-2 py-1.5 text-[11.5px] font-medium text-ink-muted hover:text-ink disabled:opacity-45 disabled:cursor-not-allowed"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-line-strong bg-surface px-2 py-1.5 text-[11.5px] font-medium text-ink-muted hover:text-ink disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 <BookmarkPlus className="w-3.5 h-3.5" aria-hidden="true" />
                 Save compare curve
@@ -327,7 +327,7 @@ export function ControlPanel({
                   onClick={onClearGhost}
                   title="Clear compare curve"
                   aria-label="Clear compare curve"
-                  className="inline-flex items-center justify-center rounded-md border border-line-strong bg-white px-2 py-1.5 text-ink-muted hover:text-red-700"
+                  className="inline-flex items-center justify-center rounded-md border border-line-strong bg-surface px-2 py-1.5 text-ink-muted hover:text-red-700 dark:hover:text-red-400"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -341,7 +341,7 @@ export function ControlPanel({
                     key={preset.label}
                     type="button"
                     onClick={() => onChangeParams(preset.patch)}
-                    className="rounded-md border border-line bg-white px-2 py-1 text-[11px] font-medium text-ink-muted hover:text-ink hover:bg-[#EFECE4] transition-colors text-center"
+                    className="rounded-md border border-line bg-surface px-2 py-1 text-[11px] font-medium text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors text-center"
                   >
                     {preset.label}
                   </button>

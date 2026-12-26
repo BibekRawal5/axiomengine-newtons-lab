@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F6F2" />
     <title>Newton’s Lab - 90-Second Annotated Walkthrough</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('newtonslab-theme');
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F7F6F2');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,17 +25,49 @@
       rel="stylesheet"
     />
     <style>
+      :root {
+        --bg: #F7F6F2;
+        --surface: #FFFFFF;
+        --surface-hover: #F3F1EC;
+        --line: #DDDAD1;
+        --line-strong: #C8C4B9;
+        --ink: #111827;
+        --ink-muted: #4B5563;
+        --ink-subtle: #6B7280;
+        --accent: #1D4ED8;
+        --accent-bg: #EFF6FF;
+        --primary-bg: #1D4ED8;
+        --primary-hover: #1E40AF;
+        --shadow: rgba(15, 23, 42, 0.12);
+      }
+      :root.dark {
+        color-scheme: dark;
+        --bg: #0B1120;
+        --surface: #111827;
+        --surface-hover: #1E293B;
+        --line: #243047;
+        --line-strong: #364561;
+        --ink: #F1F5F9;
+        --ink-muted: #CBD5E1;
+        --ink-subtle: #94A3B8;
+        --accent: #60A5FA;
+        --accent-bg: rgba(30, 58, 138, 0.35);
+        --primary-bg: #2563EB;
+        --primary-hover: #3B82F6;
+        --shadow: rgba(0, 0, 0, 0.45);
+      }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        background: #F7F6F2;
-        color: #111827;
+        background: var(--bg);
+        color: var(--ink);
         font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
       }
       header {
-        background: #FFFFFF;
-        border-bottom: 1px solid #DDDAD1;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
       }
       .wrap {
         max-width: 1080px;
@@ -45,14 +91,14 @@
       }
       .subtitle {
         font-size: 13px;
-        color: #4B5563;
+        color: var(--ink-muted);
         margin-left: 10px;
       }
       .btn-primary {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #1D4ED8;
+        background: var(--primary-bg);
         color: #FFFFFF;
         text-decoration: none;
         padding: 9px 15px;
@@ -62,15 +108,15 @@
         cursor: pointer;
         transition: background-color 140ms ease, transform 110ms ease;
       }
-      .btn-primary:hover { background: #1E40AF; transform: translateY(-1px); }
+      .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
       .btn-primary:active { transform: translateY(0) scale(0.985); }
       .btn-ghost {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #FFFFFF;
-        color: #111827;
-        border: 1px solid #C8C4B9;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
         text-decoration: none;
         padding: 8px 14px;
         border-radius: 8px;
@@ -79,12 +125,12 @@
         cursor: pointer;
         transition: background-color 140ms ease, border-color 140ms ease, transform 110ms ease;
       }
-      .btn-ghost:hover { background: #F3F1EC; border-color: #9CA3AF; transform: translateY(-1px); }
+      .btn-ghost:hover { background: var(--surface-hover); border-color: var(--ink-subtle); transform: translateY(-1px); }
       .btn-ghost:active { transform: translateY(0) scale(0.985); }
       main { padding: 26px 0 42px; }
       .intro {
         font-size: 14px;
-        color: #4B5563;
+        color: var(--ink-muted);
         line-height: 1.5;
         max-width: 72ch;
         margin: 0 0 18px;
@@ -93,8 +139,8 @@
         background: #0F172A;
         border-radius: 12px;
         overflow: hidden;
-        border: 1px solid #C8C4B9;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 10px 30px var(--shadow);
       }
       video {
         width: 100%;
@@ -111,48 +157,48 @@
       }
       .chapter {
         text-align: left;
-        background: #FFFFFF;
-        border: 1px solid #DDDAD1;
+        background: var(--surface);
+        border: 1px solid var(--line);
         border-radius: 8px;
         padding: 10px 12px;
         cursor: pointer;
         transition: border-color 140ms ease, background 140ms ease, transform 110ms ease, box-shadow 140ms ease;
       }
       .chapter:hover {
-        border-color: #1D4ED8;
-        background: #EFF6FF;
+        border-color: var(--accent);
+        background: var(--accent-bg);
         transform: translateY(-1px);
-        box-shadow: 0 3px 10px rgba(29, 78, 216, 0.08);
+        box-shadow: 0 3px 10px rgba(29, 78, 216, 0.12);
       }
       .chapter:active { transform: translateY(0) scale(0.985); }
       .chapter.active {
-        border-color: #1D4ED8;
-        background: #EFF6FF;
-        box-shadow: inset 0 -2.5px 0 #1D4ED8;
+        border-color: var(--accent);
+        background: var(--accent-bg);
+        box-shadow: inset 0 -2.5px 0 var(--accent);
       }
       .chapter .time {
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         font-weight: 600;
-        color: #1D4ED8;
+        color: var(--accent);
         display: block;
         margin-bottom: 3px;
       }
       .chapter .label {
         font-size: 12.5px;
         font-weight: 600;
-        color: #111827;
+        color: var(--ink);
       }
       .footer-note {
         margin-top: 24px;
         padding-top: 14px;
-        border-top: 1px solid #DDDAD1;
+        border-top: 1px solid var(--line);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 10px;
         font-size: 12px;
-        color: #6B7280;
+        color: var(--ink-subtle);
       }
     </style>
   </head>
@@ -163,7 +209,8 @@
           <h1>Newton’s Lab</h1>
           <span class="subtitle">90-second annotated walkthrough</span>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
           <a class="btn-ghost" href="./demo/walkthrough.mp4" download="AxiomEngine_NewtonsLab_Walkthrough_90s.mp4">Download MP4</a>
           <a class="btn-primary" href="./">Open Interactive Lab →</a>
         </div>
@@ -208,11 +255,30 @@
 
       <div class="footer-note">
         <span>AxiomEngine creative challenge · 1,000 Qs compiled for ~$0.65 via <code style="font-family:'JetBrains Mono',monospace;">gpt-6-luna</code> Batch API</span>
-        <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab" style="color:#1D4ED8; text-decoration:none; font-weight:500;">View source on GitHub ↗</a>
+        <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab" style="color:var(--accent); text-decoration:none; font-weight:500;">View source on GitHub ↗</a>
       </div>
     </main>
 
     <script>
+      const themeBtn = document.getElementById('theme-toggle');
+      function syncThemeBtn() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F7F6F2');
+      }
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('newtonslab-theme', nextDark ? 'dark' : 'light');
+        } catch {}
+        syncThemeBtn();
+      });
+      syncThemeBtn();
+
       const video = document.getElementById('demo-video');
       const chapterBtns = [...document.querySelectorAll('.chapter')];
       function syncActiveChapter() {

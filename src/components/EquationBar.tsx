@@ -16,18 +16,18 @@ export function EquationBar({ params, state }: EquationBarProps) {
       ? {
           label: 'Static equilibrium',
           detail: `|F_app| ≤ ${state.staticMaxFriction.toFixed(1)} N`,
-          badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+          badgeClass: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70',
         }
       : state.regime === 'cruising'
         ? {
             label: 'Constant velocity',
             detail: 'ΣF ≈ 0 (1st Law)',
-            badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+            badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70',
           }
         : {
             label: 'Kinetic sliding',
             detail: `fₖ = μₖ·N = ${state.kineticFrictionMag.toFixed(1)} N`,
-            badgeClass: 'bg-blue-50 text-blue-900 border-blue-200',
+            badgeClass: 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800/70',
           };
 
   const signStr = fFric >= 0 ? '+' : '−';
@@ -60,7 +60,7 @@ export function EquationBar({ params, state }: EquationBarProps) {
         <span className="text-ink-muted">
           a = {fNet.toFixed(1)}/{params.mass.toFixed(0)} =
         </span>
-        <span className="rounded bg-[#EEF2FF] px-1.5 py-0.5 font-semibold text-vec-net whitespace-nowrap">
+        <span className="rounded bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 font-semibold text-vec-net whitespace-nowrap">
           {accel.toFixed(2)} m/s²
         </span>
       </div>

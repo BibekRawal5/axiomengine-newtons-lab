@@ -67,13 +67,13 @@ export function ChallengePanel({
                 onClick={() => onSelectChallenge(id)}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied ${
                   selected
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-[#FAF9F6] text-ink-muted border-line hover:text-ink hover:bg-[#EFECE4]'
+                    ? 'bg-ink text-white border-ink dark:bg-blue-600 dark:text-white dark:border-blue-500'
+                    : 'bg-surface-subtle text-ink-muted border-line hover:text-ink hover:bg-surface-muted'
                 }`}
               >
                 {done && (
                   <CheckCircle2
-                    className={`w-3.5 h-3.5 ${selected ? 'text-emerald-300' : 'text-emerald-600'}`}
+                    className={`w-3.5 h-3.5 ${selected ? 'text-emerald-300' : 'text-emerald-600 dark:text-emerald-400'}`}
                     aria-hidden="true"
                   />
                 )}
@@ -90,7 +90,7 @@ export function ChallengePanel({
           <button
             type="button"
             onClick={onNewVariant}
-            className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs font-medium text-ink hover:bg-[#F3F2ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
+            className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
             title="Generate fresh invariant-valid numbers (anti-memorization)"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function ChallengePanel({
                   disabled={s !== 'predict' && !diagnosis}
                   onClick={() => onAdvanceStage(s)}
                   className={`rounded px-2 py-0.5 transition-colors disabled:opacity-40 ${
-                    active ? 'bg-[#EEF2FF] text-vec-net font-semibold' : 'text-ink-subtle hover:text-ink'
+                    active ? 'bg-indigo-50 dark:bg-indigo-950/65 text-vec-net font-semibold' : 'text-ink-subtle hover:text-ink'
                   }`}
                 >
                   {i + 1}. {label}
@@ -136,7 +136,7 @@ export function ChallengePanel({
       </p>
 
       {/* Setup Summary Strip */}
-      <div className="rounded-md bg-[#FAF9F6] border border-line px-3 py-2 font-mono text-xs text-ink-muted tabular-nums">
+      <div className="rounded-md bg-surface-subtle border border-line px-3 py-2 font-mono text-xs text-ink-muted tabular-nums">
         {activeChallenge.setupSummary}
       </div>
 
@@ -156,8 +156,8 @@ export function ChallengePanel({
                   aria-pressed={motionChoice === opt.id}
                   className={`rounded-md border px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied ${
                     motionChoice === opt.id
-                      ? 'border-vec-applied bg-blue-50 text-blue-950'
-                      : 'border-line bg-white text-ink-muted hover:border-line-strong hover:text-ink'
+                      ? 'border-vec-applied bg-blue-50 dark:bg-blue-950/60 text-blue-950 dark:text-blue-100'
+                      : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
                   }`}
                 >
                   {opt.label}
@@ -188,7 +188,7 @@ export function ChallengePanel({
                         ? 'Enter thrust in N'
                         : '0.00'
                   }
-                  className="w-full rounded-md border border-line-strong bg-white px-3 py-2 pr-12 font-mono text-sm tabular-nums text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
+                  className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 pr-12 font-mono text-sm tabular-nums text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied"
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-ink-subtle">
                   {activeChallenge.answerUnit}
@@ -200,7 +200,7 @@ export function ChallengePanel({
               type="button"
               disabled={!canLock}
               onClick={onSubmitPrediction}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-vec-applied text-white px-4 py-2 text-sm font-medium hover:bg-[#1E40AF] disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied focus-visible:ring-offset-1"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#1D4ED8] text-white px-4 py-2 text-sm font-medium hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500 disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vec-applied focus-visible:ring-offset-1"
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               Lock prediction & run simulation
@@ -218,8 +218,8 @@ export function ChallengePanel({
           aria-live="polite"
           className={`rounded-lg border p-3.5 space-y-3 ${
             diagnosis.isCorrect
-              ? 'bg-emerald-50/70 border-emerald-200'
-              : 'bg-amber-50/70 border-amber-200'
+              ? 'bg-emerald-50/70 dark:bg-emerald-950/45 border-emerald-200 dark:border-emerald-800/70'
+              : 'bg-amber-50/70 dark:bg-amber-950/45 border-amber-200 dark:border-amber-800/70'
           }`}
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -227,7 +227,7 @@ export function ChallengePanel({
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm font-semibold text-ink">{diagnosis.headline}</h3>
                 {!diagnosis.isCorrect && (
-                  <span className="rounded bg-white/90 border border-amber-300 px-1.5 py-0.5 font-mono text-[10.5px] text-amber-900">
+                  <span className="rounded bg-surface/90 border border-amber-300 dark:border-amber-700 px-1.5 py-0.5 font-mono text-[10.5px] text-amber-900 dark:text-amber-200">
                     {diagnosis.code}
                   </span>
                 )}
@@ -237,21 +237,21 @@ export function ChallengePanel({
               </p>
             </div>
 
-            <div className="rounded-md bg-white border border-line px-2.5 py-1.5 font-mono text-xs tabular-nums shrink-0">
+            <div className="rounded-md bg-surface border border-line px-2.5 py-1.5 font-mono text-xs tabular-nums shrink-0">
               <div className="text-ink-subtle">
                 Yours: <strong className="text-ink">{diagnosis.userValue.toFixed(2)} {diagnosis.unit}</strong>
               </div>
               <div className="text-ink-subtle">
-                True: <strong className="text-emerald-800">{diagnosis.expectedValue.toFixed(2)} {diagnosis.unit}</strong>
+                True: <strong className="text-emerald-800 dark:text-emerald-300">{diagnosis.expectedValue.toFixed(2)} {diagnosis.unit}</strong>
               </div>
             </div>
           </div>
 
           {/* 3-Rung Socratic Escalation Ladder */}
-          <div className="space-y-2 border-t border-black/10 pt-2.5">
+          <div className="space-y-2 border-t border-black/10 dark:border-white/10 pt-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
-                <Lightbulb className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
+                <Lightbulb className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" aria-hidden="true" />
                 Socratic hint ladder ({revealedRungs}/3)
               </span>
               <div className="flex items-center gap-2">
@@ -259,7 +259,7 @@ export function ChallengePanel({
                   <button
                     type="button"
                     onClick={onRevealNextRung}
-                    className="rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs font-medium text-ink hover:bg-[#F3F2ED]"
+                    className="rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-muted"
                   >
                     Reveal hint {revealedRungs + 1}
                   </button>
@@ -268,7 +268,7 @@ export function ChallengePanel({
                   <button
                     type="button"
                     onClick={() => onAdvanceStage('predict')}
-                    className="rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs font-medium text-ink hover:bg-[#F3F2ED]"
+                    className="rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-muted"
                   >
                     Revise prediction
                   </button>
@@ -277,7 +277,7 @@ export function ChallengePanel({
                   <button
                     type="button"
                     onClick={() => onAdvanceStage('explain')}
-                    className="rounded-md bg-ink text-white px-2.5 py-1 text-xs font-medium hover:bg-[#1F2937]"
+                    className="rounded-md bg-ink text-white dark:bg-blue-600 dark:hover:bg-blue-500 px-2.5 py-1 text-xs font-medium hover:bg-[#1F2937]"
                   >
                     See explanation
                   </button>
@@ -286,21 +286,21 @@ export function ChallengePanel({
             </div>
 
             {revealedRungs >= 1 && (
-              <div className="rounded-md bg-white/90 border border-line px-3 py-2 text-xs text-ink">
+              <div className="rounded-md bg-surface/90 border border-line px-3 py-2 text-xs text-ink">
                 <span className="font-semibold text-vec-applied">Hint 1 (Visual cue): </span>
                 {diagnosis.rung1Visual}
               </div>
             )}
             {revealedRungs >= 2 && (
-              <div className="rounded-md bg-white/90 border border-line px-3 py-2 text-xs text-ink">
+              <div className="rounded-md bg-surface/90 border border-line px-3 py-2 text-xs text-ink">
                 <span className="font-semibold text-vec-net">Hint 2 (Guided question): </span>
                 {diagnosis.rung2Question}
               </div>
             )}
             {revealedRungs >= 3 && (
-              <div className="rounded-md bg-white/90 border border-line px-3 py-2 text-xs text-ink flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="rounded-md bg-surface/90 border border-line px-3 py-2 text-xs text-ink flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <span>
-                  <span className="font-semibold text-emerald-800">Hint 3 (Counterexample): </span>
+                  <span className="font-semibold text-emerald-800 dark:text-emerald-300">Hint 3 (Counterexample): </span>
                   {diagnosis.rung3Prompt}
                 </span>
                 <button
@@ -317,7 +317,7 @@ export function ChallengePanel({
 
           {/* EXPLAIN SYNTHESIS */}
           {stage === 'explain' && (
-            <div className="rounded-md bg-white border border-line px-3 py-2.5 text-xs sm:text-[13px] text-ink leading-relaxed">
+            <div className="rounded-md bg-surface border border-line px-3 py-2.5 text-xs sm:text-[13px] text-ink leading-relaxed">
               <strong className="font-semibold text-ink">Why it works: </strong>
               {activeChallenge.explainSummary}
             </div>
