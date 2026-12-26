@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Newton’s Lab — 90-Second Annotated Walkthrough</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #F7F6F2;
+        color: #111827;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        background: #FFFFFF;
+        border-bottom: 1px solid #DDDAD1;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .header-inner {
+        padding: 14px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 26px;
+        font-weight: 500;
+        margin: 0;
+        letter-spacing: -0.015em;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: #4B5563;
+        margin-left: 10px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #1D4ED8;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-primary:hover { background: #1E40AF; }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #FFFFFF;
+        color: #111827;
+        border: 1px solid #C8C4B9;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .btn-ghost:hover { background: #F3F1EC; }
+      main { padding: 26px 0 42px; }
+      .intro {
+        font-size: 14px;
+        color: #4B5563;
+        line-height: 1.5;
+        max-width: 72ch;
+        margin: 0 0 18px;
+      }
+      .video-shell {
+        background: #0F172A;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #C8C4B9;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      }
+      video {
+        width: 100%;
+        height: auto;
+        display: block;
+        aspect-ratio: 16 / 9;
+        background: #0F172A;
+      }
+      .chapters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .chapter {
+        text-align: left;
+        background: #FFFFFF;
+        border: 1px solid #DDDAD1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+      .chapter:hover {
+        border-color: #1D4ED8;
+        background: #EFF6FF;
+      }
+      .chapter .time {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: #1D4ED8;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .chapter .label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #111827;
+      }
+      .footer-note {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid #DDDAD1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: #6B7280;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-inner">
+        <div style="display:flex; align-items:baseline; flex-wrap:wrap;">
+          <h1>Newton’s Lab</h1>
+          <span class="subtitle">90-second annotated walkthrough</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn-ghost" href="./demo/walkthrough.mp4" download="AxiomEngine_NewtonsLab_Walkthrough_90s.mp4">Download MP4</a>
+          <a class="btn-primary" href="./">Open Interactive Lab →</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="intro">
+        Guided tour of <strong>AxiomEngine &amp; Newton’s Lab</strong> with on-screen popup annotations showing every interaction—plain-English Newton’s Laws, exterior zero-overlap FBD arrows, Lunar Rover &amp; Ice Sled Context Re-Skinning, Predict–Observe–Explain misconception diagnosis, and the live SymPy/Pint-verified JSON IR inspector.
+      </p>
+
+      <div class="video-shell">
+        <video id="demo-video" controls playsinline preload="metadata" src="./demo/walkthrough.mp4"></video>
+      </div>
+
+      <div class="chapters" aria-label="Jump to chapter">
+        <button class="chapter" type="button" data-time="0">
+          <span class="time">0:00</span>
+          <span class="label">Intro &amp; 2nd Law</span>
+        </button>
+        <button class="chapter" type="button" data-time="15">
+          <span class="time">0:15</span>
+          <span class="label">Grip &amp; Pure FBD</span>
+        </button>
+        <button class="chapter" type="button" data-time="30">
+          <span class="time">0:30</span>
+          <span class="label">Moon &amp; 3rd Law</span>
+        </button>
+        <button class="chapter" type="button" data-time="46">
+          <span class="time">0:46</span>
+          <span class="label">Ice Sled Inertia</span>
+        </button>
+        <button class="chapter" type="button" data-time="58">
+          <span class="time">0:58</span>
+          <span class="label">POE Trap &amp; Hints</span>
+        </button>
+        <button class="chapter" type="button" data-time="77">
+          <span class="time">1:17</span>
+          <span class="label">Seed &amp; 1,000-Q IR</span>
+        </button>
+      </div>
+
+      <div class="footer-note">
+        <span>AxiomEngine creative challenge · 1,000 Qs compiled for ~$0.65 via <code style="font-family:'JetBrains Mono',monospace;">gpt-6-luna</code> Batch API</span>
+        <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab" style="color:#1D4ED8; text-decoration:none; font-weight:500;">View source on GitHub ↗</a>
+      </div>
+    </main>
+
+    <script>
+      const video = document.getElementById('demo-video');
+      for (const btn of document.querySelectorAll('.chapter')) {
+        btn.addEventListener('click', () => {
+          video.currentTime = Number(btn.dataset.time || 0);
+          video.play().catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
