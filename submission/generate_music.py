@@ -11,10 +11,8 @@ import sys
 import wave
 
 SAMPLE_RATE = 44100
-DURATION = 92.0  # slightly longer than 90s video; fades to silence before 90.0s
+DEFAULT_DURATION = 122.0  # slightly longer than 120s video; fades to silence before 120.0s
 FADE_IN_SEC = 2.0
-FADE_OUT_START = 85.5
-FADE_OUT_END = 90.0
 TARGET_PEAK = 0.18  # ~ -14.9 dBFS (soft, clearly audible background music)
 
 BPM = 76.0
@@ -75,17 +73,20 @@ def soft_attack_env(t_local: float, dur: float, attack: float, release: float) -
 
 def main() -> None:
     out_path = sys.argv[1] if len(sys.argv) > 1 else "/tmp/demo_bg_music.wav"
-    total_samples = int(SAMPLE_RATE * DURATION)
+    duration = float(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_DURATION
+    fade_out_end = max(10.0, duration - 2.0)
+    fade_out_start = max(4.0, fade_out_end - 4.5)
+    total_samples = int(SAMPLE_RATE * duration)
     two_pi = 2.0 * math.pi
 
     left = [0.0] * total_samples
     right = [0.0] * total_samples
 
     # 1. Warm felt pad + sub root across all bars
-    num_bars = int(math.ceil(DURATION / BAR_SEC)) + 1
+    num_bars = int(math.ceil(duration / BAR_SEC)) + 1
     for bar_idx in range(num_bars):
         bar_start = bar_idx * BAR_SEC
-        if bar_start >= FADE_OUT_END + 0.5:
+        if bar_start >= fade_out_end + 0.5:
             break
         root_name, chord_notes = CHORDS[bar_idx % len(CHORDS)]
         dur = BAR_SEC + 0.55  # gentle overlap across chord changes
@@ -132,7 +133,7 @@ def main() -> None:
     # 2. Delicate plucked felt upper notes (subtle, airy cadence)
     for bar_idx in range(num_bars):
         bar_start = bar_idx * BAR_SEC
-        if bar_start >= FADE_OUT_END - 0.5:
+        if bar_start >= fade_out_end - 0.5:
             break
         # Gently skip plucks on the very first half-bar for an understated intro
         motif = MOTIFS[bar_idx % len(MOTIFS)]
@@ -142,7 +143,7 @@ def main() -> None:
             if bar_idx == 0 and beat_off < 1.0:
                 continue
             note_start = bar_start + beat_off * BEAT_SEC
-            if note_start >= FADE_OUT_END - 0.3:
+            if note_start >= fade_out_end - 0.3:
                 continue
             f = NOTE[note_name]
             note_dur = 2.4
@@ -199,10 +200,10 @@ def main() -> None:
         rev_l[i] = yl
         rev_r[i] = yr
 
-    # 5. Cosine fade-in (0..2.0s), cosine fade-out (85.5..90.0s), silence (90..92s)
+    # 5. Cosine fade-in, cosine fade-out, trailing silence
     fade_in_samp = int(FADE_IN_SEC * SAMPLE_RATE)
-    fade_out_s = int(FADE_OUT_START * SAMPLE_RATE)
-    fade_out_e = int(FADE_OUT_END * SAMPLE_RATE)
+    fade_out_s = int(fade_out_start * SAMPLE_RATE)
+    fade_out_e = int(fade_out_end * SAMPLE_RATE)
 
     peak = 0.0
     for i in range(total_samples):
@@ -242,7 +243,7 @@ def main() -> None:
         wf.setframerate(SAMPLE_RATE)
         wf.writeframes(frames)
 
-    print(f"Wrote {out_path} ({DURATION:.1f}s stereo, peak normalized to {TARGET_PEAK:.2f} / {20 * math.log10(TARGET_PEAK):.1f} dBFS)")
+    print(f"Wrote {out_path} ({duration:.1f}s stereo, peak normalized to {TARGET_PEAK:.2f} / {20 * math.log10(TARGET_PEAK):.1f} dBFS)")
 
 
 if __name__ == "__main__":

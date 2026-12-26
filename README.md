@@ -3,7 +3,7 @@
 > Transforming 1,000 static engineering Math & Physics questions into verified, parameterized, interactive mastery labs.
 
 - **Live Prototype (Vercel):** https://axiomengine-newtons-lab.vercel.app
-- **90-Second Annotated Walkthrough:** https://axiomengine-newtons-lab.vercel.app/demo.html
+- **2-Minute Narrated Walkthrough (Real Human Voice + Music):** https://axiomengine-newtons-lab.vercel.app/demo.html
 - **6-Page Executive PDF (Release):** https://github.com/BibekRawal5/axiomengine-newtons-lab/releases/download/v1.0.0/AxiomEngine_NewtonsLab_Proposal.pdf
 - **GitHub Pages Backup:** https://bibekrawal5.github.io/axiomengine-newtons-lab/
 
@@ -38,7 +38,7 @@ npm run build   # strict TypeScript check + Vite production build -> dist/
 # Re-capture 2x DPR screenshots from running preview server
 node submission/capture_screenshots.mjs
 
-# Re-record 90s annotated walkthrough video (requires ffmpeg + Chrome)
+# Re-record 2-minute annotated walkthrough video (requires ffmpeg + Chrome)
 node submission/record_demo.mjs
 
 # Compile 6-page A4 Executive PDF with live URLs & vector QR codes
@@ -59,7 +59,7 @@ src/
   hooks/          requestAnimationFrame loop + ghost trace history buffer
   components/     SVG vehicles, FBD canvas, Learn/Quiz panels, charts, dual-key AI modal
 tests/            Vitest unit tests (physics invariants & misconception branches)
-public/           Standalone demo watch page (demo.html) + 90s annotated walkthrough MP4
+public/           Demo watch page (demo.html), 2-min narrated MP4, and 14 real human-voice MP3s
 submission/       6-page executive pitch PDF, HTML/CSS generator, recorders, checklists
 ```
 

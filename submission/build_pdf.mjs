@@ -400,7 +400,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
           <a href="${safeLive}" style="color:#FFFFFF; text-decoration:underline; text-decoration-color:#60A5FA;">${shortLive}</a>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:4mm; font-size:7.3pt; color:#D1D5DB;">
-          <span>90s Demo: <a href="${safeVideo}" style="color:#93C5FD; text-decoration:underline;">Watch walkthrough</a></span>
+          <span>2-Min Demo (Voice + Music): <a href="${safeVideo}" style="color:#93C5FD; text-decoration:underline;">Watch walkthrough</a></span>
           <span>Source: <a href="${safeRepo}" style="color:#93C5FD; text-decoration:underline;">${shortRepo}</a></span>
         </div>
       </div>
@@ -878,7 +878,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.2mm 4mm; margin-bottom:3.4mm; font-size:7.2pt; color:#374151; line-height:1.35;">
     <div style="display:flex; align-items:flex-start;"><span class="pin">1</span><div><strong>Fixed-timestep physics engine:</strong> Semi-implicit Euler solver (<span class="mono">Δt = 1/120 s</span>) with zero-crossing stiction capture prevents micro-jitter at rest. 12/12 Vitest unit tests verify invariants.</div></div>
     <div style="display:flex; align-items:flex-start;"><span class="pin">2</span><div><strong>Proportional SVG FBD + 3rd Law pairs:</strong> Arrows scale directly with Newtons (<span class="mono">Scale: 1 px = X N</span> badge shown live). Toggle <em>FBD isolation</em> or dashed reaction pairs on surface/pusher.</div></div>
-    <div style="display:flex; align-items:flex-start;"><span class="pin">3</span><div><strong>Breakaway slider notch &amp; live equation bar:</strong> Red threshold ticks show <span class="mono">±f<sub>s,max</sub></span> directly on the force track; <span class="mono">tabular-nums</span> equations update smoothly without horizontal jitter.</div></div>
+    <div style="display:flex; align-items:flex-start;"><span class="pin">3</span><div><strong>Real human-voice guide &amp; Dark/Light Mode:</strong> 14 natural Cartesia human-voice clips explain laws, terms, and kid-friendly bottom Quiz answers while learners move sliders. Press <span class="mono">D</span> to toggle Dark Mode anytime.</div></div>
     <div style="display:flex; align-items:flex-start;"><span class="pin">4</span><div><strong>IR Inspector + optional Live AI tutor:</strong> Collapsible drawer reveals the live JSON IR &amp; SymPy gate badges; optional BYO <strong>OpenAI (<span class="mono">gpt-6-luna</span>)</strong> or Gemini key enables freeform Socratic Q&amp;A using whichever key is supplied.</div></div>
   </div>
 
@@ -1219,16 +1219,19 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
     </div>
 
     <div class="card">
-      <div style="font-size:8pt; font-weight:700; color:#111827; margin-bottom:2mm;">90-second video walkthrough outline</div>
-      <div style="display:flex; flex-direction:column; gap:1.8mm; font-size:7.4pt; color:#374151;">
-        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:00–0:15</span> · Drag Applied Force past breakaway notch; thesis hook</div>
-        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:15–0:35</span> · Toggle FBD Isolation + 3rd Law pairs; live equation bar</div>
-        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:35–0:55</span> · Context Re-Skinning: Crate → Lunar Rover → Ice Sled</div>
-        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:55–1:15</span> · Challenge 2 trap (<span class="mono">2.53 m/s²</span>) + Socratic hint ladder</div>
-        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">1:15–1:30</span> · New seeded variant + live 1,000-Q IR Inspector drawer</div>
+      <div style="font-size:8pt; font-weight:700; color:#111827; margin-bottom:2mm;">2-minute narrated video outline (real human voice)</div>
+      <div style="display:flex; flex-direction:column; gap:1.35mm; font-size:7.1pt; color:#374151;">
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:00–0:14</span> · Intro, plain-English laws &amp; exterior FBD arrows</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:14–0:29</span> · 14 real human-voice Simple Physics Guide terms</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:29–0:47</span> · Grip breakaway, Pure FBD &amp; Dark Mode switcher</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">0:47–1:01</span> · Lunar Rover 3rd Law reaction pairs (Dark Mode)</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">1:01–1:14</span> · Arctic Twilight Ice Sled &amp; Light Mode toggle</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">1:14–1:29</span> · Quiz trap (<span class="mono">2.53 m/s²</span>) &amp; Socratic hint ladder</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">1:29–1:43</span> · Kid-friendly bottom Explainer + live graphs</div>
+        <div><span class="mono" style="font-weight:600; color:#1D4ED8;">1:43–2:00</span> · Seeded variants &amp; SymPy-verified 1,000-Q IR</div>
       </div>
-      <p style="margin:2.5mm 0 0; font-size:7.1pt; color:#4B5563;">
-        Full timestamped narration script included in <span class="mono">submission/DEMO_SCRIPT.md</span>.
+      <p style="margin:2mm 0 0; font-size:6.8pt; color:#4B5563;">
+        Cartesia cloned voice + ducked music · Script in <span class="mono">DEMO_SCRIPT.md</span>.
       </p>
     </div>
   </div>
@@ -1242,7 +1245,7 @@ async function generateHtml({ liveUrl, videoUrl, repoUrl }) {
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:4.5mm; font-size:7.8pt;">
         <a href="${safeLive}" style="color:#93C5FD; text-decoration:underline;">Live Prototype ↗</a>
-        <a href="${safeVideo}" style="color:#93C5FD; text-decoration:underline;">90s Walkthrough Video ↗</a>
+        <a href="${safeVideo}" style="color:#93C5FD; text-decoration:underline;">2-Min Narrated Video ↗</a>
         <a href="${safeRepo}" style="color:#93C5FD; text-decoration:underline;">Source Repository ↗</a>
       </div>
     </div>

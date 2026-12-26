@@ -40,7 +40,7 @@ This updates the clickable links on Pages 1, 4, and 6, regenerates crisp inline 
 
 Create a folder named **`AxiomEngine_NewtonsLab_CreativeChallenge/`** containing:
 1. `AxiomEngine_NewtonsLab_Proposal.pdf` (primary 6-page submission)
-2. `90s_Walkthrough_Demo.mp4` (recorded using `submission/DEMO_SCRIPT.md`, optional but memorable!)
+2. `AxiomEngine_NewtonsLab_Walkthrough_2m.mp4` (2-minute annotated video with real cloned human voiceover + subtle ducked music)
 3. `README_Links.txt` (plain-text backup with your live URL, video link, and GitHub repo URL)
 
 Set Drive sharing to **Anyone with the link → Viewer**.

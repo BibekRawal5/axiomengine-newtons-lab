@@ -1,16 +1,20 @@
-# 90-Second Demo Walkthrough Script - *Newton’s Lab* & *AxiomEngine*
+# 2-Minute (120s) Demo Walkthrough Script - *Newton’s Lab* & *AxiomEngine*
 
-Record with **Loom**, **OBS**, or built-in screen capture (`1440×900` browser window, 100% zoom, clean tabs). Keep pace relaxed, natural, and confident; total target length **85–95 seconds**.
+Narration is synthesized with a **real cloned human voice** (Cartesia `sonic-3`) paired with softer, sidechain-ducked ambient music, showcasing all V5 features including the **14 in-app real human-voice explanations**, **Dark / Light Mode**, and **kid-friendly bottom Quiz explanations**.
 
-| Timestamp | On-Screen Action | Spoken Narration |
-|---|---|---|
-| **0:00 – 0:15** | Start on *Newton’s Lab* **Sandbox** (`Warehouse Crate`). Briefly drag **Applied force** up until it crosses the red breakaway notch, then click **Run**. | *"If you hand students 1,000 static physics PDFs, slapping a chatbot on top doesn't build intuition. Here is my alternative: **AxiomEngine**, a pipeline that compiles static problems into verified interactive labs; demonstrated live here with **Newton's Laws**."* |
-| **0:15 – 0:35** | Click **FBD isolation**, then **3rd Law pairs**. Point cursor along the live equation bar (`F_net = F_app − f = m·a`) and the synchronized `v(t)` / `a(t)` charts. | *"Every vector is computed by a deterministic fixed-timestep solver, never guessed by an LLM. Learners can isolate the Free-Body Diagram, toggle Newton's Third Law action–reaction pairs on the surface and pusher, and watch exact numbers flow straight into the equation bar and motion graphs."* |
-| **0:35 – 0:55** | Switch the top context toggle: **Crate → Rover → Sled**. Pause briefly on **Lunar Rover** so reviewers see weight & friction shrink 6× while mass stays constant. | *"This is **Context Re-Skinning** running live. Same canonical problem schema: swap Earth concrete for lunar regolith or polished ice, and gravity changes while inertial mass stays put. One verified problem template unlocks endless transfer scenarios."* |
-| **0:55 – 1:15** | Click **Challenges → 2. Double the mass**. Type `2.53` (the classic `a₁ / 2` trap), hit **Lock prediction & run simulation**. Click **Reveal hint 3** or point to the dashed baseline curve vs. red predicted line. | *"In Challenge mode, students must predict before they run. When I fall for the classic trap (thinking double mass halves acceleration even with friction), the engine diagnoses `LINEAR_SCALING_TRAP_WITH_FRICTION`, plots my prediction right against reality, and delivers targeted Socratic hints using my exact numbers."* |
-| **1:15 – 1:30** | Click **New variant** (seed updates), then expand **Under the hood: 1,000-question IR inspector** showing the verified JSON + SymPy/Pint badges. End smiling on Page 2 of the PDF if recording a two-tab video. | *"Every click updates a canonical JSON IR verified by SymPy and Pint; so the exact same architecture scales across 1,000 engineering Math and Physics questions for around 65 cents of GPT-6 Luna batch compute. Thanks for watching, links are in the PDF!"* |
+| Chapter | Timestamp | On-Screen Action | Narration Summary |
+| :--- | :--- | :--- | :--- |
+| **01 / 08** | **0:00 – 0:14** | Open on `Learn` (`Warehouse Crate`). Highlight the real human-voice `Listen` pill, launch 2nd Law comparison, inspect exterior zero-overlap arrows & narrator. | Introduces AxiomEngine and Newton’s Lab: plain English first, real physics second, zero hallucinated arrows. |
+| **02 / 08** | **0:14 – 0:29** | Scroll to `Simple physics guide (tap any word to hear it)`. Click `Surface grip` and `Mass vs. weight` chips. | Highlights the **14 real human-voice explanations** built into the site (never robotic browser speech) inviting kids to experiment live. |
+| **03 / 08** | **0:29 – 0:47** | Slide `Push force` below `88 N` (stiction hold), then past `88 N` (breakaway). Toggle `Pure FBD view` and click `Dark` mode switcher. | Demonstrates static-to-kinetic friction breakaway, textbook FBD isolation, and comfortable Dark Mode blueprint viewing. |
+| **04 / 08** | **0:47 – 1:01** | Switch to `Law 3 - Action & Reaction` (`Lunar Rover`) in Dark Mode and reveal `3rd Law pairs`. | Shows Context Re-Skinning: weight & friction drop 6× on the Moon while 20 kg inertial mass stays unchanged. |
+| **05 / 08** | **1:01 – 1:14** | Switch to `Law 1 - Law of Inertia` (`Arctic Twilight Ice Sled`), coast at `4.5 m/s` with `0 N` push, then flip back to Light Mode. | Proves inertia cleanly with tiny `5.9 N` friction and demonstrates seamless Dark/Light theme persistence. |
+| **06 / 08** | **1:14 – 1:29** | Open `Quiz → 2. Double the mass`, submit the classic `2.53 m/s²` (`a₁/2`) trap, reveal Hint 3, click `See explanation ↓`. | Shows instant misconception diagnosis (`LINEAR_SCALING_TRAP_WITH_FRICTION`) and escalating Socratic hints. |
+| **07 / 08** | **1:29 – 1:43** | Scroll to the kid-friendly bottom `Why it works` card, then highlight live `v(t)` / `a(t)` Ghost vs. Predicted vs. Reality charts. | Showcases simple everyday wording, real human-voice replay button, `Try it yourself!` nudge, exact math footnote, and live plots. |
+| **08 / 08** | **1:43 – 2:00** | Click `New variant` (fresh seed), expand `Under the hood: 1,000-question IR inspector` (`SymPy + Pint verified`). | Explains anti-memorization variants and scaling across 1,000 engineering Qs for `~$0.65` in `gpt-6-luna` Batch API compute. |
 
-## Quick Recording Tips
-- Mute Slack/notifications and hide browser bookmarks bar (`Ctrl+Shift+B`).
-- Keep cursor movements deliberate; pause ~0.5 s on each visual change so the hiring team can absorb the FBD arrows and equation bar.
-- Export as `90s_Walkthrough_Demo.mp4` (or grab an unlisted **Loom** share link) and drop it into `submission/build_pdf.mjs --video-url <LINK>` to make the PDF play button clickable!
+## Regenerating the Video & Voiceover
+```bash
+node submission/record_demo.mjs
+CARTESIA_API_KEY="YOUR_KEY" python3 submission/generate_voiceover.py /tmp/vo/final_mix.wav
+```

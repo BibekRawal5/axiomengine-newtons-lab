@@ -425,10 +425,10 @@ export default function App() {
             <a
               href="./demo.html"
               className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-surface-subtle hover:border-ink-subtle"
-              title="Watch the 90-second annotated walkthrough video"
+              title="Watch the 2-minute annotated walkthrough video"
             >
               <PlayCircle className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-              <span className="hidden sm:inline">90s demo</span>
+              <span className="hidden sm:inline">2m demo</span>
             </a>
 
             <button
