@@ -279,7 +279,7 @@ export function LiveAiModal({ open, onClose, ir }: LiveAiModalProps) {
             </div>
           </div>
 
-          <div className="rounded-lg border border-line bg-[#FAF9F6] p-3 h-48 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
+          <div className="custom-scroll rounded-lg border border-line bg-[#FAF9F6] p-3 h-48 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
             {turns.map((turn, idx) => (
               <div
                 key={idx}

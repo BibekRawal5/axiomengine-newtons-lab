@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, MoveUpRight, Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, MoveUpRight, PlayCircle, Sparkles } from 'lucide-react';
 import {
   generateChallengeVariant,
   type ChallengeId,
@@ -101,6 +101,8 @@ export default function App() {
     });
   }, []);
 
+  const isPredictionLocked = mode === 'challenges' && stage === 'predict';
+
   const handleSwitchSkin = useCallback(
     (nextSkinId: SkinId) => {
       const nextSkin = SKINS[nextSkinId];
@@ -121,6 +123,38 @@ export default function App() {
     },
     [mode, params, sim],
   );
+
+  // Desktop keyboard shortcuts (ignored when typing inside form fields or modal)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (liveAiOpen) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.code === 'Space' && !isPredictionLocked) {
+        e.preventDefault();
+        sim.togglePlay();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        sim.reset();
+      } else if (e.key === 'ArrowRight' && !isPredictionLocked) {
+        e.preventDefault();
+        handlePatchParams({ appliedForce: Math.min(250, Math.round((params.appliedForce + 10) / 5) * 5) });
+      } else if (e.key === 'ArrowLeft' && !isPredictionLocked) {
+        e.preventDefault();
+        handlePatchParams({ appliedForce: Math.max(-250, Math.round((params.appliedForce - 10) / 5) * 5) });
+      } else if (e.key === '1') {
+        handleSwitchSkin('warehouse_crate');
+      } else if (e.key === '2') {
+        handleSwitchSkin('lunar_rover');
+      } else if (e.key === '3') {
+        handleSwitchSkin('ice_sled');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [liveAiOpen, isPredictionLocked, sim, params.appliedForce, handlePatchParams, handleSwitchSkin]);
 
   const handleRunLawDemo = useCallback(
     (lesson: LawLesson) => {
@@ -317,10 +351,10 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleModeChange(tab.id)}
-                  className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-2.5 sm:px-3 py-1.5 min-h-[34px] text-xs font-medium ${
                     mode === tab.id
                       ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                      : 'text-ink-muted hover:text-ink'
+                      : 'text-ink-muted hover:text-ink hover:bg-white/60'
                   }`}
                 >
                   {tab.label}
@@ -329,10 +363,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleModeChange('challenges')}
-                className={`rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
+                className={`rounded-md px-2.5 sm:px-3 py-1.5 min-h-[34px] text-xs font-medium inline-flex items-center gap-1.5 ${
                   mode === 'challenges'
                     ? 'bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
-                    : 'text-ink-muted hover:text-ink'
+                    : 'text-ink-muted hover:text-ink hover:bg-white/60'
                 }`}
               >
                 <span>Quiz</span>
@@ -355,8 +389,8 @@ export default function App() {
                     type="button"
                     onClick={() => handleSwitchSkin(s.id)}
                     aria-pressed={active}
-                    className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                      active ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                    className={`rounded-md px-2.5 py-1.5 min-h-[34px] text-xs font-medium ${
+                      active ? 'bg-ink text-white shadow-sm' : 'text-ink-muted hover:text-ink hover:bg-white/60'
                     }`}
                   >
                     {s.shortName}
@@ -365,11 +399,20 @@ export default function App() {
               })}
             </div>
 
+            <a
+              href="./demo.html"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-[#FAF9F6] hover:border-ink-subtle"
+              title="Watch the 90-second annotated walkthrough video"
+            >
+              <PlayCircle className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <span className="hidden sm:inline">90s demo</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setLiveAiOpen(true)}
               aria-label="Open optional Live AI Tutor"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 text-xs font-medium text-ink hover:bg-[#FAF9F6]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white px-2.5 py-1.5 min-h-[36px] text-xs font-medium text-ink hover:bg-[#FAF9F6] hover:border-ink-subtle"
             >
               <Sparkles className="w-3.5 h-3.5 text-vec-applied" aria-hidden="true" />
               <span className="hidden lg:inline">AI tutor</span>
@@ -549,7 +592,8 @@ export default function App() {
           Interactive proof of concept for <strong className="text-ink-muted">AxiomEngine</strong> — turning static engineering Math &amp; Physics problems into visual, guided labs.
         </span>
         <span className="font-mono text-[11px]">
-          Touch &amp; keyboard friendly · Zero backend required
+          <span className="hidden md:inline">Space: Play/Pause · R: Reset · ←/→: Push · 1–3: World · </span>
+          Touch &amp; keyboard friendly
         </span>
       </footer>
 

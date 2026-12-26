@@ -59,8 +59,11 @@
         border-radius: 8px;
         font-size: 13px;
         font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms ease, transform 110ms ease;
       }
-      .btn-primary:hover { background: #1E40AF; }
+      .btn-primary:hover { background: #1E40AF; transform: translateY(-1px); }
+      .btn-primary:active { transform: translateY(0) scale(0.985); }
       .btn-ghost {
         display: inline-flex;
         align-items: center;
@@ -73,8 +76,11 @@
         border-radius: 8px;
         font-size: 13px;
         font-weight: 500;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, transform 110ms ease;
       }
-      .btn-ghost:hover { background: #F3F1EC; }
+      .btn-ghost:hover { background: #F3F1EC; border-color: #9CA3AF; transform: translateY(-1px); }
+      .btn-ghost:active { transform: translateY(0) scale(0.985); }
       main { padding: 26px 0 42px; }
       .intro {
         font-size: 14px;
@@ -110,11 +116,19 @@
         border-radius: 8px;
         padding: 10px 12px;
         cursor: pointer;
-        transition: border-color 140ms ease, background 140ms ease;
+        transition: border-color 140ms ease, background 140ms ease, transform 110ms ease, box-shadow 140ms ease;
       }
       .chapter:hover {
         border-color: #1D4ED8;
         background: #EFF6FF;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(29, 78, 216, 0.08);
+      }
+      .chapter:active { transform: translateY(0) scale(0.985); }
+      .chapter.active {
+        border-color: #1D4ED8;
+        background: #EFF6FF;
+        box-shadow: inset 0 -2.5px 0 #1D4ED8;
       }
       .chapter .time {
         font-family: "JetBrains Mono", monospace;
@@ -200,12 +214,24 @@
 
     <script>
       const video = document.getElementById('demo-video');
-      for (const btn of document.querySelectorAll('.chapter')) {
+      const chapterBtns = [...document.querySelectorAll('.chapter')];
+      function syncActiveChapter() {
+        const t = video.currentTime || 0;
+        let activeIdx = 0;
+        chapterBtns.forEach((b, i) => {
+          if (t >= Number(b.dataset.time || 0)) activeIdx = i;
+        });
+        chapterBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+      }
+      for (const btn of chapterBtns) {
         btn.addEventListener('click', () => {
           video.currentTime = Number(btn.dataset.time || 0);
           video.play().catch(() => {});
+          syncActiveChapter();
         });
       }
+      video.addEventListener('timeupdate', syncActiveChapter);
+      syncActiveChapter();
     </script>
   </body>
 </html>

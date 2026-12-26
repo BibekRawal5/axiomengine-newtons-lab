@@ -93,17 +93,37 @@ export function ControlPanel({
       {/* Primary Controls */}
       <div className="space-y-4">
         <div>
-          <div className="flex items-center justify-between text-xs mb-1.5">
+          <div className="flex items-center justify-between text-xs mb-1">
             <label htmlFor="slider-force" className="font-semibold text-ink flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-vec-applied inline-block" />
               <span>{skin.id === 'lunar_rover' ? 'Thruster push' : 'Push force'}</span>
             </label>
-            <span className="font-mono font-semibold text-vec-applied tabular-nums text-[13px]">
-              {params.appliedForce > 0 ? '→ ' : params.appliedForce < 0 ? '← ' : ''}
-              {Math.abs(params.appliedForce).toFixed(0)} N
-            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                disabled={lockedForPrediction}
+                onClick={() => onChangeParams({ appliedForce: Math.max(fMin, params.appliedForce - 10) })}
+                aria-label="Decrease push force by 10 Newtons"
+                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-[#FAF9F6] text-xs font-mono font-bold text-ink hover:bg-[#ECEAE3] hover:border-line-strong disabled:opacity-40"
+              >
+                −
+              </button>
+              <span className="font-mono font-semibold text-vec-applied tabular-nums text-[12.5px] min-w-[64px] text-center">
+                {params.appliedForce > 0 ? '→ ' : params.appliedForce < 0 ? '← ' : ''}
+                {Math.abs(params.appliedForce).toFixed(0)} N
+              </span>
+              <button
+                type="button"
+                disabled={lockedForPrediction}
+                onClick={() => onChangeParams({ appliedForce: Math.min(fMax, params.appliedForce + 10) })}
+                aria-label="Increase push force by 10 Newtons"
+                className="w-6 h-6 inline-flex items-center justify-center rounded border border-line bg-[#FAF9F6] text-xs font-mono font-bold text-ink hover:bg-[#ECEAE3] hover:border-line-strong disabled:opacity-40"
+              >
+                +
+              </button>
+            </div>
           </div>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center py-1.5">
             {fSMax <= fMax && (
               <>
                 <span
@@ -184,14 +204,17 @@ export function ControlPanel({
           {isRunning ? (
             <>
               <Pause className="w-4 h-4" aria-hidden="true" />
-              Pause
+              <span>Pause</span>
             </>
           ) : (
             <>
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              {state.time > 0 ? 'Resume' : 'Run motion'}
+              <span>{state.time > 0 ? 'Resume' : 'Run motion'}</span>
             </>
           )}
+          <kbd className="hidden xl:inline-block ml-1 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/85">
+            Space
+          </kbd>
         </button>
         <button
           type="button"

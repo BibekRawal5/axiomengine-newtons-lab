@@ -36,6 +36,7 @@ export function SimulationCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 780, height: 390 });
   const [isDragging, setIsDragging] = useState(false);
+  const [isHandleHovered, setIsHandleHovered] = useState(false);
   const dragStartRef = useRef<{ x: number; startForce: number } | null>(null);
 
   useEffect(() => {
@@ -847,21 +848,33 @@ export function SimulationCanvas({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
+            onPointerEnter={() => setIsHandleHovered(true)}
+            onPointerLeave={() => setIsHandleHovered(false)}
             role="slider"
             aria-label="Drag horizontally to push or pull object"
             aria-valuemin={-250}
             aria-valuemax={250}
             aria-valuenow={Math.round(params.appliedForce)}
           >
-            <circle cx={handleX} cy={handleY} r={24} fill="transparent" />
+            <circle cx={handleX} cy={handleY} r={26} fill="transparent" />
+            {(isHandleHovered || isDragging) && (
+              <circle
+                cx={handleX}
+                cy={handleY}
+                r={isDragging ? 18 : 16}
+                fill="#1D4ED8"
+                opacity={isDragging ? 0.2 : 0.12}
+              />
+            )}
             <circle
               cx={handleX}
               cy={handleY}
-              r={isDragging ? 11.5 : 9.5}
+              r={isDragging ? 11.8 : isHandleHovered ? 11 : 9.5}
               fill="#FFFFFF"
               stroke="#1D4ED8"
-              strokeWidth={isDragging ? 2.8 : 2.1}
+              strokeWidth={isDragging ? 3 : isHandleHovered ? 2.5 : 2.1}
               filter="url(#pill-shadow)"
+              style={{ transition: 'r 120ms ease, stroke-width 120ms ease' }}
             />
             <path
               d={`M ${handleX - 4.4} ${handleY} L ${handleX + 4.4} ${handleY} M ${handleX - 2.2} ${handleY - 2.3} L ${handleX - 4.7} ${handleY} L ${handleX - 2.2} ${handleY + 2.3} M ${handleX + 2.2} ${handleY - 2.3} L ${handleX + 4.7} ${handleY} L ${handleX + 2.2} ${handleY + 2.3}`}
