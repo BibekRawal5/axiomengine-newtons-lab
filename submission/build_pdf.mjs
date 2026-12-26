@@ -10,9 +10,9 @@ const OUT_PDF = path.join(__dirname, 'AxiomEngine_NewtonsLab_Proposal.pdf');
 
 function parseArgs(argv) {
   const args = {
-    liveUrl: 'https://newtons-lab-axiomengine.vercel.app',
-    videoUrl: 'https://www.loom.com/share/axiomengine-newtons-lab-demo',
-    repoUrl: 'https://github.com/bibek/newtons-lab-axiomengine',
+    liveUrl: 'https://axiomengine-newtons-lab.vercel.app',
+    videoUrl: 'https://axiomengine-newtons-lab.vercel.app/demo.html',
+    repoUrl: 'https://github.com/BibekRawal5/axiomengine-newtons-lab',
   };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--live-url' && argv[i + 1]) args.liveUrl = argv[++i];

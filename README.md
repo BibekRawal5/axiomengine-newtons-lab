@@ -2,6 +2,11 @@
 
 > Transforming 1,000 static engineering Math & Physics questions into verified, parameterized, interactive mastery labs.
 
+- **Live Prototype (Vercel):** https://axiomengine-newtons-lab.vercel.app
+- **90-Second Annotated Walkthrough:** https://axiomengine-newtons-lab.vercel.app/demo.html
+- **6-Page Executive PDF (Release):** https://github.com/BibekRawal5/axiomengine-newtons-lab/releases/download/v1.0.0/AxiomEngine_NewtonsLab_Proposal.pdf
+- **GitHub Pages Backup:** https://bibekrawal5.github.io/axiomengine-newtons-lab/
+
 Built for the creative engineering challenge, this repository pairs **AxiomEngine** (a 6-stage AI-to-deterministic compilation architecture described in the 6-page executive PDF) with **Newton’s Lab** — a live, zero-backend interactive prototype for Newton’s Laws of Motion.
 
 ---
