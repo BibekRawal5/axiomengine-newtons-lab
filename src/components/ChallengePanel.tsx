@@ -276,10 +276,18 @@ export function ChallengePanel({
                 {stage === 'observe' && (
                   <button
                     type="button"
-                    onClick={() => onAdvanceStage('explain')}
+                    onClick={() => {
+                      onAdvanceStage('explain');
+                      window.setTimeout(() => {
+                        document.getElementById('quiz-explainer-bottom')?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'nearest',
+                        });
+                      }, 80);
+                    }}
                     className="rounded-md bg-ink text-white dark:bg-blue-600 dark:hover:bg-blue-500 px-2.5 py-1 text-xs font-medium hover:bg-[#1F2937]"
                   >
-                    See explanation
+                    See explanation ↓
                   </button>
                 )}
               </div>
@@ -314,14 +322,6 @@ export function ChallengePanel({
               </div>
             )}
           </div>
-
-          {/* EXPLAIN SYNTHESIS */}
-          {stage === 'explain' && (
-            <div className="rounded-md bg-surface border border-line px-3 py-2.5 text-xs sm:text-[13px] text-ink leading-relaxed">
-              <strong className="font-semibold text-ink">Why it works: </strong>
-              {activeChallenge.explainSummary}
-            </div>
-          )}
         </div>
       )}
     </section>

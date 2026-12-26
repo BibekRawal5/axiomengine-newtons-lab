@@ -1,3 +1,4 @@
+import type { VoiceClipId } from '../hooks/useVoiceGuide';
 import type { PhysicsParams } from '../physics/engine';
 import type { SkinId } from './skins';
 
@@ -30,6 +31,9 @@ export interface ChallengeVariant {
   correctValue: number;
   tolerance: number;
   explainSummary: string;
+  explainSimple: string;
+  tryExperiment: string;
+  explainAudioId: VoiceClipId;
 }
 
 function seededUnit(seed: number, salt: number): number {
@@ -93,6 +97,13 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
       explainSummary: actualStatic
         ? `Static friction rises automatically to match F_app up to f_s,max = μₛ·m·g = ${fStaticMax.toFixed(1)} N. Because ${appliedForce} N ≤ ${fStaticMax.toFixed(1)} N, net force stays zero and the crate remains in equilibrium (a = 0.00 m/s²).`
         : `Because ${appliedForce} N exceeds f_s,max = ${fStaticMax.toFixed(1)} N, static grip breaks away. Friction immediately drops to fₖ = μₖ·m·g = ${(muKinetic * mass * g).toFixed(1)} N, leaving F_net = ${(appliedForce - muKinetic * mass * g).toFixed(1)} N and a = ${trueAccel.toFixed(2)} m/s².`,
+      explainSimple: actualStatic
+        ? `Think of the floor's grip like rubber shoes digging into concrete. Right now, the floor can hold back up to ${fStaticMax.toFixed(1)} N before slipping. Because your ${appliedForce} N push is smaller than that ${fStaticMax.toFixed(1)} N grip limit, the floor pushes right back with ${appliedForce} N. The two pushes cancel out completely, so the crate stays still!`
+        : `Your ${appliedForce} N push is stronger than the floor's ${fStaticMax.toFixed(1)} N grip limit, so the crate snaps free and starts sliding! Once it moves, friction drops to ${(muKinetic * mass * g).toFixed(1)} N, leaving ${(appliedForce - muKinetic * mass * g).toFixed(1)} N of leftover push to speed the crate up every second.`,
+      tryExperiment: actualStatic
+        ? `Why don't you experiment? Drag the Push force bar past the red ${fStaticMax.toFixed(0)} N grip notch and press Run motion to watch it finally break free!`
+        : `Why don't you experiment? Slide the Push force bar below the red ${fStaticMax.toFixed(0)} N grip notch, click Reset, and press Run motion to see it stick in place!`,
+      explainAudioId: actualStatic ? 'quiz-budge-static' : 'quiz-budge-kinetic',
     };
   }
 
@@ -131,6 +142,9 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
       correctValue: Number(a2.toFixed(2)),
       tolerance: 0.15,
       explainSummary: `Doubling mass only halves acceleration when net force stays constant. Here, friction also doubles from ${(muKinetic * m1 * g).toFixed(1)} N to ${(muKinetic * m2 * g).toFixed(1)} N, shrinking F_net sharply from ${(appliedForce - muKinetic * m1 * g).toFixed(1)} N to ${(appliedForce - muKinetic * m2 * g).toFixed(1)} N; so a₂ drops to ${a2.toFixed(2)} m/s², far below a₁/2 = ${(a1 / 2).toFixed(2)} m/s².`,
+      explainSimple: `Here is the sneaky trick with doubling mass! Making the crate twice as heavy does not just make it harder to move; it also presses twice as hard into the rough floor. So friction jumps from ${(muKinetic * m1 * g).toFixed(1)} N to ${(muKinetic * m2 * g).toFixed(1)} N, leaving much less leftover push (${(appliedForce - muKinetic * m2 * g).toFixed(1)} N instead of ${(appliedForce - muKinetic * m1 * g).toFixed(1)} N). That is why speed grows at ${a2.toFixed(2)} m/s², much slower than half of ${a1.toFixed(2)}!`,
+      tryExperiment: `Why don't you experiment? Switch to the Ice Sled at the top where friction is tiny, then slide Object mass from ${m1} kg to ${m2} kg and watch how differently it behaves!`,
+      explainAudioId: 'quiz-double-mass',
     };
   }
 
@@ -171,6 +185,9 @@ export function generateChallengeVariant(id: ChallengeId, seed = 101): Challenge
     correctValue: Number(moonForce.toFixed(1)),
     tolerance: 3.0,
     explainSummary: `Gravity cuts weight (and therefore kinetic friction) by 6× (from ${(muKinetic * mass * gEarth).toFixed(1)} N down to ${(muKinetic * mass * gMoon).toFixed(1)} N). Yet inertial mass stays ${mass} kg, so accelerating it at ${targetA.toFixed(1)} m/s² still demands m·a = ${(mass * targetA).toFixed(1)} N. Total thrust: ${(muKinetic * mass * gMoon).toFixed(1)} + ${(mass * targetA).toFixed(1)} = ${moonForce.toFixed(1)} N.`,
+    explainSimple: `Moon gravity is 6 times weaker than Earth, so the rover feels super light and barely scrapes the dusty ground (friction drops from ${(muKinetic * mass * gEarth).toFixed(1)} N down to just ${(muKinetic * mass * gMoon).toFixed(1)} N). Still, the rover is made of the exact same ${mass} kg of metal, so speeding it up still takes ${(mass * targetA).toFixed(1)} N of push. Add those together and you need ${moonForce.toFixed(1)} N of thrust!`,
+    tryExperiment: `Why don't you experiment? Toggle between Crate and Rover at the top and compare how much the yellow Weight arrow shrinks while the blue Push force stays strong!`,
+    explainAudioId: 'quiz-earth-moon',
   };
 }
 

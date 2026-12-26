@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, Moon, MoveUpRight, PlayCircle, Sparkles, Sun } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Layers, Moon, MoveUpRight, PlayCircle, Sparkles, Square, Sun, Volume2 } from 'lucide-react';
 import {
   generateChallengeVariant,
   type ChallengeId,
@@ -21,6 +21,7 @@ import {
   type SocraticAction,
 } from './physics/misconceptions';
 import { useSimulationLoop } from './hooks/useSimulationLoop';
+import { useVoiceGuide } from './hooks/useVoiceGuide';
 import { LearnPanel } from './components/LearnPanel';
 import { LiveExplainerStrip } from './components/LiveExplainerStrip';
 import { SimulationCanvas } from './components/SimulationCanvas';
@@ -28,6 +29,8 @@ import { ControlPanel } from './components/ControlPanel';
 import { EquationBar } from './components/EquationBar';
 import { TelemetryCharts } from './components/TelemetryCharts';
 import { ChallengePanel } from './components/ChallengePanel';
+import { QuizExplainerCard } from './components/QuizExplainerCard';
+import { VoiceGlossaryStrip } from './components/VoiceGlossaryStrip';
 import { IrInspectorDrawer } from './components/IrInspectorDrawer';
 import { LiveAiModal } from './components/LiveAiModal';
 
@@ -101,6 +104,7 @@ export default function App() {
   );
 
   const sim = useSimulationLoop(params);
+  const voice = useVoiceGuide();
 
   const highlightVectors: VectorId[] =
     mode === 'challenges' && stage !== 'predict' && diagnosis && revealedRungs >= 1
@@ -460,10 +464,44 @@ export default function App() {
         {mode === 'learn' && (
           <LearnPanel
             activeLawId={activeLawId}
+            playingId={voice.playingId}
             onSelectLaw={handleSelectLaw}
             onRunDemo={handleRunLawDemo}
             onGoToChallenges={() => handleModeChange('challenges')}
+            onToggleVoice={voice.toggle}
           />
+        )}
+
+        {mode === 'sandbox' && (
+          <div className="rounded-xl border border-line bg-surface px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <p className="text-xs sm:text-[13px] text-ink">
+              <strong className="font-semibold">Experiment freely!</strong>{' '}
+              <span className="text-ink-muted">
+                Slide the <strong className="text-ink font-medium">Push force</strong> or <strong className="text-ink font-medium">Object mass</strong> bar, switch worlds, and hit <strong className="text-ink font-medium">Run motion</strong> to see what happens.
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => voice.toggle('sandbox-guide')}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 min-h-[34px] text-xs font-medium shrink-0 transition-colors ${
+                voice.playingId === 'sandbox-guide'
+                  ? 'border-red-300 bg-red-600 text-white hover:bg-red-700'
+                  : 'border-line-strong bg-surface-subtle text-ink hover:bg-surface-muted'
+              }`}
+            >
+              {voice.playingId === 'sandbox-guide' ? (
+                <>
+                  <Square className="w-3 h-3 fill-current" aria-hidden="true" />
+                  <span>Stop guide</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 text-vec-applied" aria-hidden="true" />
+                  <span>Voice guide</span>
+                </>
+              )}
+            </button>
+          </div>
         )}
 
         {mode === 'challenges' && activeChallenge && (
@@ -581,6 +619,22 @@ export default function App() {
             onClearGhost={sim.clearGhostTrace}
           />
         </div>
+
+        {/* Friendly Simple Quiz Explanation placed right below the stage so kids can experiment while listening */}
+        {mode === 'challenges' && activeChallenge && stage !== 'predict' && diagnosis && (
+          <QuizExplainerCard
+            challenge={activeChallenge}
+            playingId={voice.playingId}
+            onToggleVoice={voice.toggle}
+          />
+        )}
+
+        {/* Simple Interactive Physics Word Guide with Voice Explanations */}
+        <VoiceGlossaryStrip
+          playingId={voice.playingId}
+          onToggleVoice={voice.toggle}
+          onStopVoice={voice.stop}
+        />
 
         {/* Collapsible Math Equations & Motion Graphs */}
         <section className="space-y-3">

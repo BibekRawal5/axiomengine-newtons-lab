@@ -1,11 +1,14 @@
-import { ArrowRight, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, Sparkles, Square, Volume2 } from 'lucide-react';
 import { NEWTON_LAWS, type LawId, type LawLesson } from '../data/laws';
+import type { VoiceClipId } from '../hooks/useVoiceGuide';
 
 interface LearnPanelProps {
   activeLawId: LawId;
+  playingId: VoiceClipId | null;
   onSelectLaw: (id: LawId) => void;
   onRunDemo: (lesson: LawLesson) => void;
   onGoToChallenges: () => void;
+  onToggleVoice: (id: VoiceClipId) => void;
 }
 
 /**
@@ -14,13 +17,18 @@ interface LearnPanelProps {
  */
 export function LearnPanel({
   activeLawId,
+  playingId,
   onSelectLaw,
   onRunDemo,
   onGoToChallenges,
+  onToggleVoice,
 }: LearnPanelProps) {
   const lesson = NEWTON_LAWS.find((l) => l.id === activeLawId) ?? NEWTON_LAWS[0];
   const nextIdx = NEWTON_LAWS.findIndex((l) => l.id === lesson.id) + 1;
   const nextLesson = nextIdx < NEWTON_LAWS.length ? NEWTON_LAWS[nextIdx] : null;
+  const lawAudioId: VoiceClipId =
+    lesson.id === 'first' ? 'law-first' : lesson.id === 'second' ? 'law-second' : 'law-third';
+  const isLawPlaying = playingId === lawAudioId;
 
   return (
     <section
@@ -70,10 +78,33 @@ export function LearnPanel({
       {/* Compact Plain-English Explanation + One-Click Live Demo */}
       <div className="px-4 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1.5 max-w-[78ch]">
-          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <h2 className="font-serif text-lg sm:text-[21px] font-medium text-ink leading-tight">
               {lesson.title}
             </h2>
+            <button
+              type="button"
+              onClick={() => onToggleVoice(lawAudioId)}
+              aria-pressed={isLawPlaying}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                isLawPlaying
+                  ? 'border-red-300 bg-red-600 text-white hover:bg-red-700'
+                  : 'border-line-strong bg-surface-subtle text-ink hover:bg-surface-muted'
+              }`}
+              title={`Listen to a simple explanation of ${lesson.title}`}
+            >
+              {isLawPlaying ? (
+                <>
+                  <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                  <span>Stop</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3 h-3 text-vec-applied" aria-hidden="true" />
+                  <span>Listen</span>
+                </>
+              )}
+            </button>
             <span className="text-xs sm:text-[13px] text-ink-muted">
               {lesson.tagline}
             </span>
