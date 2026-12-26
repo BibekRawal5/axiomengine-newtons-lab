@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:4173/';
 const OUT_MP4 = path.resolve('public/demo/walkthrough.mp4');
+const AUDIO_WAV = process.env.AUDIO_WAV || '/tmp/demo_bg_music.wav';
 const PORT = 9231;
 const FPS = 15;
 const TOTAL_TARGET_FRAMES = 90 * FPS; // 1350 frames = exact 90.0s
@@ -255,7 +256,9 @@ const OVERLAY_SETUP_JS = `(() => {
       s.style.height = (r.height + 10) + 'px';
     },
     findButtonCenter(substr) {
-      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes(substr) && b.offsetParent !== null);
+      const btn = [...document.querySelectorAll('button')].find(
+        (b) => (b.textContent.includes(substr) || (b.getAttribute('aria-label') || '').includes(substr)) && b.offsetParent !== null,
+      );
       if (!btn) return null;
       const r = btn.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2, rect: { left: r.left, top: r.top, width: r.width, height: r.height } };
@@ -313,24 +316,44 @@ async function run() {
     { stdio: 'ignore' },
   );
 
-  const ffmpeg = spawn(
-    'ffmpeg',
-    [
-      '-y',
-      '-loglevel', 'error',
-      '-f', 'image2pipe',
-      '-framerate', String(FPS),
-      '-vcodec', 'mjpeg',
-      '-i', '-',
-      '-c:v', 'libx264',
-      '-pix_fmt', 'yuv420p',
-      '-preset', 'medium',
-      '-crf', '24',
-      '-movflags', '+faststart',
-      OUT_MP4,
-    ],
-    { stdio: ['pipe', 'inherit', 'inherit'] },
+  let hasAudio = false;
+  try {
+    await fs.access(AUDIO_WAV);
+    hasAudio = true;
+    console.log('Muxing subtle ambient audio from:', AUDIO_WAV);
+  } catch {
+    console.log('No ambient audio file found at', AUDIO_WAV, '- recording silent video.');
+  }
+
+  const ffmpegArgs = [
+    '-y',
+    '-loglevel', 'error',
+    '-f', 'image2pipe',
+    '-framerate', String(FPS),
+    '-vcodec', 'mjpeg',
+    '-i', '-',
+  ];
+  if (hasAudio) {
+    ffmpegArgs.push('-i', AUDIO_WAV);
+  }
+  ffmpegArgs.push(
+    '-c:v', 'libx264',
+    '-pix_fmt', 'yuv420p',
+    '-preset', 'medium',
+    '-crf', '24',
   );
+  if (hasAudio) {
+    ffmpegArgs.push(
+      '-map', '0:v:0',
+      '-map', '1:a:0',
+      '-c:a', 'aac',
+      '-b:a', '128k',
+      '-shortest',
+    );
+  }
+  ffmpegArgs.push('-movflags', '+faststart', OUT_MP4);
+
+  const ffmpeg = spawn('ffmpeg', ffmpegArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 
   const writeFrame = (buf) =>
     new Promise((resolve, reject) => {
@@ -382,7 +405,9 @@ async function run() {
     await cdp.eval(`window.__demo.spotlightRect(${JSON.stringify(info.rect)})`);
     await moveCursorTo(info.x, info.y, moveFrames);
     await cdp.eval(`(() => {
-      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes(${JSON.stringify(labelSubstr)}) && b.offsetParent !== null);
+      const btn = [...document.querySelectorAll('button')].find(
+        (b) => (b.textContent.includes(${JSON.stringify(labelSubstr)}) || (b.getAttribute('aria-label') || '').includes(${JSON.stringify(labelSubstr)})) && b.offsetParent !== null,
+      );
       if (btn) btn.click();
     })()`);
     for (let k = 1; k <= 5; k += 1) {
@@ -440,7 +465,7 @@ async function run() {
     await setCard(
       '01 / 06',
       'Turning 1,000 Static STEM Questions into Interactive Labs',
-      'Welcome to Newton’s Lab — the live prototype for AxiomEngine. Instead of static PDFs or chatbots, students learn with real physics.',
+      'Welcome to Newton’s Lab - the live prototype for AxiomEngine. Instead of static PDFs or chatbots, students learn with real physics.',
       'bottom',
     );
     await spotlight('null');
@@ -449,7 +474,7 @@ async function run() {
     await setCard(
       '01 / 06',
       'Plain-English 3-Law Guide (Top Panel)',
-      'Each law explains the idea in everyday words first — no equation overload. Clicking this button launches a live 2nd Law comparison.',
+      'Each law explains the idea in everyday words first; no equation overload. Clicking this button launches a live 2nd Law comparison.',
       'bottom',
     );
     await clickButton('Compare heavy vs. light', 16, 12);
@@ -458,7 +483,7 @@ async function run() {
     await setCard(
       '01 / 06',
       'Exterior Zero-Overlap Force Arrows',
-      'Watch every force vector sit cleanly outside the crate — Normal above, Weight below, Push right, Friction left. Never guessed by AI.',
+      'Watch every force vector sit cleanly outside the crate - Normal above, Weight below, Push right, Friction left. Never guessed by AI.',
       'top',
     );
     await spotlight(`window.__demo.findRect('[role="img"][aria-label*="Interactive Newton"]')`);
@@ -480,7 +505,7 @@ async function run() {
     await setCard(
       '02 / 06',
       'Try Changing: Push Force Slider (Right Panel)',
-      'Drag Push force below the 88 N red grip notch — static friction rises to match exactly, holding the crate stuck in equilibrium.',
+      'Drag Push force below the 88 N red grip notch; static friction rises to match exactly, holding the crate stuck in equilibrium.',
       'bottom',
     );
     await clickButton('Reset simulation', 10, 4);
@@ -514,7 +539,7 @@ async function run() {
     await setCard(
       '03 / 06',
       'Context Re-Skinning: Same Math, New World',
-      'Click Law 3 — Action & Reaction to swap concrete on Earth for lunar regolith on the Moon. Same canonical IR, zero rewritten code.',
+      'Click Law 3 - Action & Reaction to swap concrete on Earth for lunar regolith on the Moon. Same canonical IR, zero rewritten code.',
       'bottom',
     );
     await clickButton('Action & Reaction', 14, 14);
@@ -522,7 +547,7 @@ async function run() {
     await setCard(
       '03 / 06',
       'Launching the Lunar Rover (g = 1.62 m/s²)',
-      'Weight drops 6× (196 N → 32 N) and friction shrinks to 13 N — while the rover’s 20 kg inertial mass stays completely unchanged.',
+      'Weight drops 6× (196 N → 32 N) and friction shrinks to 13 N, while the rover’s 20 kg inertial mass stays completely unchanged.',
       'bottom',
     );
     await clickButton('Reveal Lunar reaction pairs', 12, 12);
@@ -544,7 +569,7 @@ async function run() {
     await smoothScrollTo(0, 12);
     await setCard(
       '04 / 06',
-      '1st Law of Inertia — Alpine Ice Sled',
+      '1st Law of Inertia - Alpine Ice Sled',
       'Switch to Law 1 to launch a streamlined speed sled already moving at 4.5 m/s with ZERO forward push force.',
       'bottom',
     );
@@ -555,7 +580,7 @@ async function run() {
     await setCard(
       '04 / 06',
       'Coasting by Inertia (Push = 0 N)',
-      'Only tiny 5.9 N ice friction nibbles at momentum — sitting cleanly outside the sled tail so learners see inertia immediately.',
+      'Only tiny 5.9 N ice friction nibbles at momentum; sitting cleanly outside the sled tail so learners see inertia immediately.',
       'top',
     );
     await snap(95);
@@ -616,7 +641,7 @@ async function run() {
     await setCard(
       '06 / 06',
       'Seeded Anti-Memorization Variants',
-      'Click New variant to regenerate physically valid parameters from a new seed — blocking answer sharing with reproducible grading keys.',
+      'Click New variant to regenerate physically valid parameters from a new seed, blocking answer sharing with reproducible grading keys.',
       'bottom',
     );
     await clickButton('New variant', 12, 22);
@@ -625,7 +650,7 @@ async function run() {
     await setCard(
       '06 / 06',
       'Under the Hood: 1,000-Question IR Inspector',
-      'Every slider feeds a canonical JSON IR verified by SymPy + Pint — scaling across 1,000 Qs for ~$0.65 in gpt-6-luna batch compute.',
+      'Every slider feeds a canonical JSON IR verified by SymPy + Pint; scaling across 1,000 Qs for ~$0.65 in gpt-6-luna batch compute.',
       'top',
     );
     await clickButton('Inspect JSON', 14, 16);
