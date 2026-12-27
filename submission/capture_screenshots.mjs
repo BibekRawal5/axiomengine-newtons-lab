@@ -122,17 +122,22 @@ async function run() {
     })()`);
     await sleep(1050);
     await cdp.eval(`(() => {
-      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Pause');
+      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Pause'));
       if (pause) pause.click();
     })()`);
     await sleep(220);
+    const crateBottom = await cdp.eval(`(() => {
+      const strip = document.querySelector('section[aria-label*="Plain-English explanation"]');
+      const aside = document.querySelector('aside');
+      return Math.ceil(Math.max(strip ? strip.getBoundingClientRect().bottom : 830, aside ? aside.getBoundingClientRect().bottom : 830) + 16);
+    })()`);
     await cdp.screenshot(path.join(OUT_DIR, 'shot_hero_crate.png'), {
       x: 0,
       y: 0,
       width: 1440,
-      height: 895,
+      height: Math.min(890, crateBottom),
     });
-    console.log('Saved shot_hero_crate.png');
+    console.log('Saved shot_hero_crate.png (height:', Math.min(890, crateBottom), ')');
 
     // Helper to grab tight bounding box of the simulation canvas element for crisp PDF panels
     const getCanvasClip = async () =>
@@ -154,7 +159,7 @@ async function run() {
     })()`);
     await sleep(950);
     await cdp.eval(`(() => {
-      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Pause');
+      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Pause'));
       if (pause) pause.click();
     })()`);
     await sleep(250);
@@ -180,7 +185,7 @@ async function run() {
     })()`);
     await sleep(800);
     await cdp.eval(`(() => {
-      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Pause');
+      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Pause'));
       if (pause) pause.click();
     })()`);
     await sleep(250);
@@ -208,12 +213,15 @@ async function run() {
     })()`);
     await sleep(1300);
     await cdp.eval(`(() => {
-      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Pause');
+      const pause = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Pause'));
       if (pause) pause.click();
     })()`);
     await sleep(220);
-    const metrics = await cdp.send('Page.getLayoutMetrics');
-    const contentH = Math.min(1650, Math.ceil(metrics.contentSize.height));
+    const quizBottom = await cdp.eval(`(() => {
+      const el = document.getElementById('quiz-explainer-bottom');
+      return el ? Math.ceil(el.getBoundingClientRect().bottom + window.scrollY + 18) : 1380;
+    })()`);
+    const contentH = Math.min(1650, quizBottom);
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1440,
       height: contentH,
@@ -225,9 +233,9 @@ async function run() {
       x: 0,
       y: 0,
       width: 1440,
-      height: contentH - 110,
+      height: contentH,
     });
-    console.log('Saved shot_challenge.png');
+    console.log('Saved shot_challenge.png (height:', contentH, ')');
 
     const bodyText = await cdp.eval('document.body.innerText');
     const hasTrap = bodyText.includes('LINEAR_SCALING_TRAP_WITH_FRICTION');

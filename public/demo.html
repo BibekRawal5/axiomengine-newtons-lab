@@ -155,6 +155,11 @@
         gap: 10px;
         margin-top: 18px;
       }
+      @media (min-width: 768px) {
+        .chapters {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
       .chapter {
         text-align: left;
         background: var(--surface);
@@ -263,7 +268,10 @@
 
       <div class="footer-note">
         <span>AxiomEngine creative challenge · 1,000 Qs compiled for ~$0.65 via <code style="font-family:'JetBrains Mono',monospace;">gpt-6-luna</code> Batch API</span>
-        <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab" style="color:var(--accent); text-decoration:none; font-weight:500;">View source on GitHub ↗</a>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab/releases/download/v1.0.0/AxiomEngine_NewtonsLab_Proposal.pdf" style="color:var(--accent); text-decoration:none; font-weight:500;">Download 6-Page PDF ↗</a>
+          <a href="https://github.com/BibekRawal5/axiomengine-newtons-lab" style="color:var(--accent); text-decoration:none; font-weight:500;">View source on GitHub ↗</a>
+        </div>
       </div>
     </main>
 
